@@ -1,4 +1,4 @@
-import { Check, Copy, Eye, EyeOff, ExternalLink, HelpCircle, Lightbulb, Palette, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Check, Copy, Eye, EyeOff, ExternalLink, Github, HelpCircle, Lightbulb, Palette, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import type { CuriosityNote, ThemeId } from '../types';
 
@@ -222,7 +222,19 @@ export function BottomBar({
           <span>source: gobyexample.com/{sourceSlug}</span>
           <ExternalLink size={11} />
         </a>
-        <span className="hidden sm:inline opacity-75">esc packs · ? curiosity · cc by 3.0</span>
+        <div className="flex items-center gap-3">
+          <span className="hidden sm:inline opacity-75">esc packs · ? curiosity · cc by 3.0</span>
+          <a
+            href="https://github.com/sanjaymaniam/codemonke"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 hover:text-[var(--text-muted)] transition-colors"
+            title="View source code on GitHub"
+          >
+            <Github size={12} />
+            <span>source code</span>
+          </a>
+        </div>
       </div>
     </footer>
   );
