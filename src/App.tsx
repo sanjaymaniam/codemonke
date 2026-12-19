@@ -107,10 +107,14 @@ function App() {
   );
 
   const handleToggleCuriosity = useCallback(() => {
-    if (currentSnippet.curiosityNotes.length === 0) return;
-    setActiveCuriosityId((prev) =>
-      prev ? null : currentSnippet.curiosityNotes[0].id
-    );
+    const notes = currentSnippet.curiosityNotes;
+    if (notes.length === 0) return;
+    setActiveCuriosityId((prev) => {
+      if (!prev) return notes[0].id;
+      const idx = notes.findIndex((n) => n.id === prev);
+      if (idx === -1 || idx + 1 >= notes.length) return null;
+      return notes[idx + 1].id;
+    });
   }, [currentSnippet.curiosityNotes]);
 
   const handleSelectCuriosity = useCallback((noteId: string) => {
@@ -250,6 +254,11 @@ function App() {
           <div onClick={(e) => e.stopPropagation()}>
             <CuriosityPopover
               note={activeCuriosityNote}
+              noteIndex={currentSnippet.curiosityNotes.findIndex(
+                (n) => n.id === activeCuriosityNote.id
+              )}
+              totalNotes={currentSnippet.curiosityNotes.length}
+              onNext={handleToggleCuriosity}
               onClose={() => setActiveCuriosityId(null)}
             />
           </div>

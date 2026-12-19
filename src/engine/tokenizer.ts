@@ -90,11 +90,19 @@ const FADE_KEY_MAP: Array<{ pattern: RegExp; key: string }> = [
   { pattern: /^<-$/, key: 'chan-send-recv' },
   { pattern: /^make\(chan$/, key: 'make-chan' },
   { pattern: /^make\(\[\]$/, key: 'make-slice' },
+  { pattern: /^make\(map\[$/, key: 'make-map' },
+  { pattern: /^append\($/, key: 'append-slice' },
   { pattern: /^range$/, key: 'range-loop' },
-  { pattern: /^,\s*ok\s*:=$/, key: 'comma-ok' },
+  { pattern: /^,\s*(?:ok|more|prs)\s*:=$/, key: 'comma-ok' },
   { pattern: /^struct\{\}\{\}$/, key: 'struct-empty' },
   { pattern: /^select\s*\{$/, key: 'select' },
   { pattern: /^%w$/, key: 'fmt-errorf-w' },
+  { pattern: /^errors\.Is\($/, key: 'errors-is' },
+  { pattern: /^wg\.Go\($/, key: 'wg-go' },
+  { pattern: /^wg\.Wait\(\)$/, key: 'wg-wait' },
+  { pattern: /^ctx\.Done\(\)$/, key: 'ctx-done' },
+  { pattern: /^close\($/, key: 'close-chan' },
+  { pattern: /^iota$/, key: 'iota' },
 ];
 
 export function normalizeFadeKey(target: string): string {

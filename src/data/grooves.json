@@ -11,7 +11,22 @@
         "label": "Hello World",
         "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello world\")\n}",
         "fadeTargets": [],
-        "curiosityNotes": []
+        "curiosityNotes": [
+          {
+            "id": "gbe-hello-world-1-n1",
+            "match": "package main",
+            "title": "Executable Entry Package",
+            "explanation": "Only `package main` compiles into an executable binary; any other package name produces a library. Every `.go` file must declare its package on line 1.",
+            "contrast": "Unlike Python or JS where any file can be run directly, Go requires `package main` plus `func main()`."
+          },
+          {
+            "id": "gbe-hello-world-1-n2",
+            "match": "fmt.Println",
+            "title": "Capitalized = Exported",
+            "explanation": "In Go, a leading uppercase letter (`Println`) makes an identifier exported (public) across packages. Lowercase identifiers are package-private—there are no `public` or `private` keywords.",
+            "contrast": "Replaces `export` in JS/TS and `public`/`private` access modifiers in Java."
+          }
+        ]
       },
       {
         "id": "gbe-values-1",
@@ -23,15 +38,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-values-1-n1",
-            "match": "fmt.Println(\"go\" + \"lang\")",
-            "title": "Strings Which Can",
-            "explanation": "Strings, which can be added together with +."
+            "match": "7.0/3.0",
+            "title": "Strict Numeric Types",
+            "explanation": "Integer division truncates (`7/3 == 2`), while decimal literals (`7.0/3.0`) produce `float64`. Go never silently widens or mixes numeric types like `int` and `float64`.",
+            "contrast": "Unlike JS where all numbers are floats, or Python 3 where `/` always returns a float."
           },
           {
             "id": "gbe-values-1-n2",
-            "match": "fmt.Println(\"1+1 =\", 1+1)",
-            "title": "Integers And Floats",
-            "explanation": "Integers and floats."
+            "match": "true && false",
+            "title": "Short-Circuit Booleans",
+            "explanation": "Go uses `&&`, `||`, and `!` on strict `bool` values and short-circuits evaluation from left to right. Non-boolean values like `0` or `\"\"` are never truthy or falsy.",
+            "contrast": "Unlike JS/Python truthiness, every `if` condition in Go must evaluate to an explicit `bool`."
           }
         ]
       },
@@ -47,15 +64,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-variables-1-n1",
-            "match": "var a = \"initial\"",
-            "title": "Var Declares 1",
-            "explanation": "var declares 1 or more variables."
+            "match": "var e int",
+            "title": "Zero Values",
+            "explanation": "Every uninitialized variable in Go gets a deterministic zero value (`0`, `false`, `\"\"`, or `nil`) rather than garbage or `undefined`. Designing structs so their zero value is immediately usable is a core Go idiom.",
+            "contrast": "Eliminates JS `undefined` and uninitialized-variable bugs in C/C++."
           },
           {
             "id": "gbe-variables-1-n2",
-            "match": "var b, c int = 1, 2",
-            "title": "You Can Declare",
-            "explanation": "You can declare multiple variables at once."
+            "match": "f := \"apple\"",
+            "title": "Short Declaration (:=)",
+            "explanation": "`:=` declares and initializes a variable with type inference in one step, and is only valid inside functions. At least one variable on the left side must be newly declared.",
+            "contrast": "Similar to TypeScript `let`, except `:=` cannot be used at package level."
           }
         ]
       },
@@ -69,15 +88,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-constants-1-n1",
-            "match": "const s string = \"constant\"",
-            "title": "Const Declares A",
-            "explanation": "const declares a constant value."
+            "match": "const d = 3e20 / n",
+            "title": "Untyped Constants",
+            "explanation": "Untyped numeric constants in Go have arbitrary precision at compile time and adopt a concrete type only when context requires one. That lets `3e20 / n` compute cleanly without intermediate overflow.",
+            "contrast": "Unlike `const` in JS (which only prevents reassignment), Go `const` values are resolved at compile time."
           },
           {
             "id": "gbe-constants-1-n2",
-            "match": "const n = 500000000",
-            "title": "A Const Statement",
-            "explanation": "A const statement can also appear inside a function body."
+            "match": "int64(d)",
+            "title": "Explicit Conversions",
+            "explanation": "Go has no implicit type conversions—even between `int`, `int64`, and `float64` you must convert explicitly with `T(v)`. Passing untyped `n` to `math.Sin(n)` works only because `n` is an untyped constant.",
+            "contrast": "Prevents silent precision loss common in C/Java/JS numeric coercion."
           }
         ]
       },
@@ -94,17 +115,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-for-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "The most basic type, with a single condition.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "for i <= 3",
+            "title": "One Loop Keyword",
+            "explanation": "Go has no `while` or `do-while` keyword—`for` covers condition-only loops, 3-clause C-style loops, infinite loops (`for {}`), and `range` loops.",
+            "contrast": "One construct replaces `for`, `while`, `for...of`, and `for...in` from JS/Java."
           },
           {
             "id": "gbe-for-1-n2",
             "match": "for i := range 3",
-            "title": "Range Iteration",
-            "explanation": "Another way of accomplishing the basic \"do this N times\" iteration is range over an integer.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "title": "Range Over Integer",
+            "explanation": "Since Go 1.22, `for i := range N` iterates `i` from `0` to `N-1`, and `for range N` repeats `N` times without a counter variable. It avoids off-by-one typos in counted loops.",
+            "contrast": "Similar to Python `for i in range(3):`, built directly into the language."
           }
         ]
       },
@@ -120,15 +141,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-if-else-1-n1",
-            "match": "if 7%2 == 0 {",
-            "title": "Heres A Basic",
-            "explanation": "Here's a basic example."
+            "match": "if num := 9; num < 0",
+            "title": "Scoped If-Init",
+            "explanation": "An `if` statement can start with a short setup statement before `;`, scoping that variable to the `if` and all its `else if`/`else` branches. This keeps helper and error variables from leaking into the outer function.",
+            "contrast": "Go has no ternary operator (`a ? b : c`); explicit `if`/`else` is used instead."
           },
           {
             "id": "gbe-if-else-1-n2",
-            "match": "if 8%4 == 0 {",
-            "title": "You Can Have",
-            "explanation": "You can have an if statement without an else."
+            "match": "if 7%2 == 0",
+            "title": "No Parens, Mandatory Braces",
+            "explanation": "Conditions never need parentheses, but braces `{}` are always required even for single-line bodies. Opening `{` must stay on the same line due to Go automatic semicolon insertion.",
+            "contrast": "Eliminates dangling-else and single-line indentation bugs from C/Java."
           }
         ]
       },
@@ -144,16 +167,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-switch-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "Here's a basic switch.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "case time.Saturday, time.Sunday:",
+            "title": "No Fallthrough & Multi-Case",
+            "explanation": "Go `switch` cases break automatically—you never write `break` to stop fallthrough. A single `case` can list multiple comma-separated values, and a tagless `switch {}` cleanly replaces `if`/`else if` chains.",
+            "contrast": "Opposite of C/Java/JS where forgetting `break` silently falls into the next case."
           },
           {
             "id": "gbe-switch-1-n2",
-            "match": "switch time.Now().Weekday() {",
-            "title": "You Can Use",
-            "explanation": "You can use commas to separate multiple expressions in the same case statement. We use the optional default case in this example as well."
+            "match": "switch t := i.(type)",
+            "title": "Type Switch",
+            "explanation": "A type switch (`switch t := x.(type)`) inspects the concrete runtime type stored inside an interface (`any`) and binds `t` to that concrete type inside each `case`.",
+            "contrast": "Cleaner and safer than chained `instanceof` checks in JS/Java or `isinstance` in Python."
           }
         ]
       }
@@ -178,14 +202,15 @@
           {
             "id": "gbe-arrays-1-n1",
             "match": "var a [5]int",
-            "title": "Here We Create",
-            "explanation": "Here we create an array a that will hold exactly 5 ints. The type of elements and length are both part of the array's type."
+            "title": "Length Is Part of Type",
+            "explanation": "In Go, `[5]int` and `[4]int` are distinct, incompatible types, and arrays are copied by value when assigned or passed to functions. In practice, you reach for slices (`[]int`) unless you need a fixed-size value.",
+            "contrast": "Unlike JS arrays or Python lists, Go arrays cannot grow and are not references."
           },
           {
             "id": "gbe-arrays-1-n2",
-            "match": "a[4] = 100",
-            "title": "We Can Set",
-            "explanation": "We can set a value at an index using the array[index] = value syntax, and get a value with array[index]."
+            "match": "[...]int{100, 3: 400, 500}",
+            "title": "Inferred & Indexed Literals",
+            "explanation": "`[...]` lets the compiler count the array length from the literal. Specifying `3: 400` jumps directly to index 3, filling skipped slots with zero values (`0`)."
           }
         ]
       },
@@ -198,20 +223,23 @@
         "fadeTargets": [
           ":=",
           "make([]",
+          "append(",
           "range"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-slices-1-n1",
             "match": "var s []string",
-            "title": "Unlike Arrays Slices",
-            "explanation": "Unlike arrays, slices are typed only by the elements they contain (not the number of elements). An uninitialized slice equals to nil and has length 0."
+            "title": "Nil Slice Is Ready",
+            "explanation": "A slice header holds a pointer, length, and capacity over a backing array. A `nil` slice has `len == 0` and works seamlessly with `len`, `range`, and `append`—prefer `var s []T` over `[]T{}` when empty.",
+            "contrast": "Unlike `null` arrays in JS/Java, appending to a `nil` slice in Go never throws."
           },
           {
             "id": "gbe-slices-1-n2",
-            "match": "make([]string, 3)",
-            "title": "Slice Allocation",
-            "explanation": "To create a slice with non-zero length, use the builtin make. Here we make a slice of strings of length 3 (initially zero-valued)."
+            "match": "s = append(s, \"d\")",
+            "title": "Always Reassign append",
+            "explanation": "`append` may allocate a new, larger backing array when capacity is exceeded, so you must assign its return value back to the slice variable. Slicing (`s[2:5]`) shares the same backing array—use `copy` for an independent duplicate.",
+            "contrast": "Unlike JS `arr.push()`, `append` returns a new slice header rather than mutating in place."
           }
         ]
       },
@@ -222,21 +250,24 @@
         "label": "Maps",
         "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"maps\"\n)\n\nfunc main() {\n\n\tm := make(map[string]int)\n\n\tm[\"k1\"] = 7\n\tm[\"k2\"] = 13\n\n\tfmt.Println(\"map:\", m)\n\n\tv1 := m[\"k1\"]\n\tfmt.Println(\"v1:\", v1)\n\n\tv3 := m[\"k3\"]\n\tfmt.Println(\"v3:\", v3)\n\n\tfmt.Println(\"len:\", len(m))\n\n\tdelete(m, \"k2\")\n\tfmt.Println(\"map:\", m)\n\n\tclear(m)\n\tfmt.Println(\"map:\", m)\n\n\t_, prs := m[\"k2\"]\n\tfmt.Println(\"prs:\", prs)\n\n\tn := map[string]int{\"foo\": 1, \"bar\": 2}\n\tfmt.Println(\"map:\", n)\n\n\tn2 := map[string]int{\"foo\": 1, \"bar\": 2}\n\tif maps.Equal(n, n2) {\n\t\tfmt.Println(\"n == n2\")\n\t}\n}",
         "fadeTargets": [
-          ":="
+          ":=",
+          "make(map[",
+          ", prs :="
         ],
         "curiosityNotes": [
           {
             "id": "gbe-maps-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "To create an empty map, use the builtin make: make(map[key-type]val-type).",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "make(map[string]int)",
+            "title": "Initialize Before Writing",
+            "explanation": "Reading or deleting from a `nil` map is safe (returns the zero value), but writing to a `nil` map panics. Always initialize maps with `make(map[K]V)` or a literal before assigning keys.",
+            "contrast": "Unlike JS objects/Maps, Go maps have no guaranteed iteration order."
           },
           {
             "id": "gbe-maps-1-n2",
-            "match": "m[\"k1\"] = 7",
-            "title": "Set Keyvalue Pairs",
-            "explanation": "Set key/value pairs using typical name[key] = val syntax."
+            "match": "_, prs := m[\"k2\"]",
+            "title": "Comma-Ok Map Lookup",
+            "explanation": "A missing map key returns the value type zero value (`0` for `int`), so `m[\"k3\"]` cannot distinguish \"absent\" from \"stored 0\". The two-value form `v, ok := m[k]` tells you whether the key actually exists.",
+            "contrast": "Avoids Python `KeyError` exceptions or JS `undefined` ambiguity."
           }
         ]
       },
@@ -254,16 +285,16 @@
           {
             "id": "gbe-range-over-built-in-types-1-n1",
             "match": "for _, num := range nums",
-            "title": "Range Iteration",
-            "explanation": "Here we use range to sum the numbers in a slice. Arrays work like this too.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "title": "Blank Identifier (_)",
+            "explanation": "Go treats unused local variables as compile errors to keep code clean. Use `_` to explicitly discard values you do not need, such as the index from `range` or an ignored return value.",
+            "contrast": "Unlike Python where `_` is just a convention, `_` in Go binds nothing and cannot be read."
           },
           {
             "id": "gbe-range-over-built-in-types-1-n2",
-            "match": "for i, num := range nums",
-            "title": "Range Iteration",
-            "explanation": "range on arrays and slices provides both the index and value for each entry. Above we didn't need the index, so we ignored it with the blank identifier _.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "for i, c := range \"go\"",
+            "title": "Range Over String = Runes",
+            "explanation": "Ranging over a string decodes UTF-8 code points (`rune`), yielding the starting byte offset `i` and rune `c`—not raw bytes. Ranging over a map visits keys in deliberately randomized order.",
+            "contrast": "Indexing `s[i]` gives raw bytes, whereas `for i, r := range s` decodes full Unicode characters."
           }
         ]
       }
@@ -286,15 +317,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-functions-1-n1",
-            "match": "func plus(a int, b int) int {",
-            "title": "Heres A Function",
-            "explanation": "Here's a function that takes two ints and returns their sum as an int."
+            "match": "func plusPlus(a, b, c int) int",
+            "title": "Grouped Parameter Types",
+            "explanation": "When consecutive parameters share a type, you can omit the type on all but the last (`a, b, c int`). Go puts types after names so complex declarations read naturally left-to-right.",
+            "contrast": "Reads like TypeScript (`a: number`) without colons, rather than C/Java (`int a, int b`)."
           },
           {
             "id": "gbe-functions-1-n2",
             "match": "return a + b",
-            "title": "E It Wont",
-            "explanation": "e. it won't automatically return the value of the last expression."
+            "title": "Explicit Returns Only",
+            "explanation": "Go always requires an explicit `return` statement—it never implicitly returns the last expression in a function body.",
+            "contrast": "Unlike Rust or Ruby where the final expression is implicitly returned."
           }
         ]
       },
@@ -310,16 +343,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-multiple-return-values-1-n1",
-            "match": "func vals() (int, int) {",
-            "title": "The Int Int",
-            "explanation": "The (int, int) in this function signature shows that the function returns 2 ints."
+            "match": "func vals() (int, int)",
+            "title": "Multiple Return Values",
+            "explanation": "Functions can return multiple values directly without wrapping them in a struct or tuple object. This is the foundation for Go's `(result, error)` and `(value, ok)` idioms.",
+            "contrast": "Replaces returning wrapper objects/arrays in JS or `Pair` classes in Java."
           },
           {
             "id": "gbe-multiple-return-values-1-n2",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "Here we use the 2 different return values from the call with multiple assignment.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "_, c := vals()",
+            "title": "Selective Unpacking",
+            "explanation": "Callers must receive all returned values or discard unwanted ones with `_`. You cannot silently ignore extra return values the way you can drop elements when destructuring."
           }
         ]
       },
@@ -336,17 +369,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-variadic-functions-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "Here's a function that will take an arbitrary number of ints as arguments.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "func sum(nums ...int)",
+            "title": "Variadic Parameter (...T)",
+            "explanation": "A trailing `...T` parameter accepts zero or more arguments of type `T`. Inside the function body, `nums` is an ordinary `[]T` slice you can `len` and `range` over.",
+            "contrast": "Equivalent to JS rest parameters (`...nums`) or Python `*args`."
           },
           {
             "id": "gbe-variadic-functions-1-n2",
-            "match": "for _, num := range nums",
-            "title": "Range Iteration",
-            "explanation": "Within the function, the type of nums is equivalent to []int. We can call len(nums), iterate over it with range, etc.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "sum(nums...)",
+            "title": "Slice Unpacking (s...)",
+            "explanation": "To pass an existing slice into a variadic function, append `...` after the slice name. No copy is made—the function receives the same slice header.",
+            "contrast": "Notice the `...` goes *after* the slice (`nums...`), unlike JS spread (`...nums`)."
           }
         ]
       },
@@ -362,16 +395,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-closures-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "This function intSeq returns another function, which we define anonymously in the body of intSeq. The returned function closes over the variable i to form a closure.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "func intSeq() func() int",
+            "title": "First-Class Functions",
+            "explanation": "Functions are ordinary values in Go—they can be returned from other functions, passed as callbacks, and stored in variables or struct fields."
           },
           {
             "id": "gbe-closures-1-n2",
-            "match": "fmt.Println(nextInt())",
-            "title": "See The Effect",
-            "explanation": "See the effect of the closure by calling nextInt a few times."
+            "match": "return func() int",
+            "title": "Lexical Closures",
+            "explanation": "An anonymous function captures variables from its enclosing scope by reference, keeping `i` alive on the heap as long as the returned closure exists. Each call to `intSeq()` creates independent state.",
+            "contrast": "Works just like JS closures, without needing a class to encapsulate a tiny counter."
           }
         ]
       },
@@ -385,15 +418,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-recursion-1-n1",
-            "match": "func fact(n int) int {",
-            "title": "This Fact Function",
-            "explanation": "This fact function calls itself until it reaches the base case of fact(0)."
+            "match": "var fib func(n int) int",
+            "title": "Pre-Declare Recursive Closures",
+            "explanation": "An anonymous function cannot reference itself inside a `:=` declaration because the variable is not in scope until the right-hand side finishes. Declare `var fib func(...)` first, then assign the closure.",
+            "contrast": "Unlike named `func fact(...)` declarations which are hoisted at package scope."
           },
           {
             "id": "gbe-recursion-1-n2",
-            "match": "var fib func(n int) int",
-            "title": "Anonymous Functions Can",
-            "explanation": "Anonymous functions can also be recursive, but this requires explicitly declaring a variable with var to store the function before it's defined."
+            "match": "return n * fact(n-1)",
+            "title": "Growable Goroutine Stacks",
+            "explanation": "Go does not guarantee tail-call optimization, so deep recursion consumes stack frames—though goroutine stacks start tiny (~2 KB) and grow dynamically up to a configurable limit."
           }
         ]
       },
@@ -409,15 +443,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-pointers-1-n1",
-            "match": "func zeroval(ival int) {",
-            "title": "Well Show How",
-            "explanation": "We'll show how pointers work in contrast to values with 2 functions: zeroval and zeroptr. zeroval has an int parameter, so arguments will be passed to it by value."
+            "match": "func zeroptr(iptr *int)",
+            "title": "Pass-By-Value & Pointers",
+            "explanation": "Go is strictly pass-by-value: `zeroval(i)` receives a copy, so mutating it never affects the caller. Passing a pointer (`*int`) and dereferencing (`*iptr = 0`) lets a function mutate the caller's variable.",
+            "contrast": "Go has no pointer arithmetic, making pointers safe compared to C/C++."
           },
           {
             "id": "gbe-pointers-1-n2",
-            "match": "func zeroptr(iptr *int) {",
-            "title": "Zeroptr In Contrast",
-            "explanation": "zeroptr in contrast has an *int parameter, meaning that it takes an int pointer. The *iptr code in the function body then dereferences the pointer from its memory address to the current value at that address."
+            "match": "zeroptr(&i)",
+            "title": "Address-Of (&) & Escape Analysis",
+            "explanation": "`&i` takes the memory address of `i`. Go's compiler uses escape analysis to decide automatically whether `i` stays on the stack or moves to the garbage-collected heap."
           }
         ]
       }
@@ -441,15 +476,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-strings-and-runes-1-n1",
-            "match": "const s = \"สวัสดี\"",
-            "title": "S Is A",
-            "explanation": "s is a string assigned a literal value representing the word \"hello\" in the Thai language. Go string literals are UTF-8 encoded text."
+            "match": "len(s)",
+            "title": "Strings Are UTF-8 Bytes",
+            "explanation": "A Go string is an immutable read-only slice of UTF-8 bytes, so `len(s)` counts **bytes**, not characters. Multi-byte characters like Thai or emoji take 2–4 bytes each.",
+            "contrast": "Unlike Python `len(s)` (code points) or JS `s.length` (UTF-16 code units)."
           },
           {
             "id": "gbe-strings-and-runes-1-n2",
-            "match": "fmt.Println(\"Len:\", len(s))",
-            "title": "Since Strings Are",
-            "explanation": "Since strings are equivalent to []byte, this will produce the length of the raw bytes stored within."
+            "match": "utf8.RuneCountInString(s)",
+            "title": "Runes Are Unicode Code Points",
+            "explanation": "A `rune` is an alias for `int32` representing one Unicode code point (written with single quotes like `'ส'`). Use `utf8.RuneCountInString` or `for _, r := range s` to work with characters instead of bytes."
           }
         ]
       },
@@ -465,15 +501,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-structs-1-n1",
-            "match": "type person struct",
-            "title": "Struct Type",
-            "explanation": "This person struct type has name and age fields."
+            "match": "return &p",
+            "title": "Safe to Return Local Address",
+            "explanation": "Returning `&p` from a function is completely safe in Go. Escape analysis detects that `p` outlives `newPerson` and automatically allocates it on the heap.",
+            "contrast": "In C/C++ returning the address of a local variable is a dangling-pointer bug."
           },
           {
             "id": "gbe-structs-1-n2",
-            "match": "func newPerson(name string) *person {",
-            "title": "NewPerson Constructs A",
-            "explanation": "newPerson constructs a new person struct with the given name."
+            "match": "sp.age = 52",
+            "title": "Automatic Pointer Dereference",
+            "explanation": "Dot access (`sp.age`) works identically on struct values and struct pointers—Go automatically dereferences `sp` so you never need a separate `->` operator.",
+            "contrast": "Replaces `sp->age` in C/C++; unnamed struct literals (`struct { ... }{ ... }`) are great for one-off test tables."
           }
         ]
       },
@@ -489,15 +527,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-methods-1-n1",
-            "match": "func (r *rect) area",
-            "title": "Method Receiver",
-            "explanation": "This area method has a receiver type of *rect."
+            "match": "func (r *rect) area()",
+            "title": "Pointer Receiver (*T)",
+            "explanation": "Use a pointer receiver `(r *rect)` when a method needs to mutate the struct or avoid copying a large value. By convention, if any method on a type needs a pointer receiver, give all of them pointer receivers.",
+            "contrast": "Go uses short 1–2 letter receiver names (`r`), never `this` or `self`."
           },
           {
             "id": "gbe-methods-1-n2",
-            "match": "func (r rect) perim",
-            "title": "Method Receiver",
-            "explanation": "Methods can be defined for either pointer or value receiver types. Here's an example of a value receiver."
+            "match": "func (r rect) perim()",
+            "title": "Value Receiver & Auto-Convert",
+            "explanation": "A value receiver `(r rect)` gets a copy of the struct. Go automatically converts between `r` and `&r` on method calls (`r.area()` and `rp.perim()` both work seamlessly)."
           }
         ]
       },
@@ -515,14 +554,15 @@
           {
             "id": "gbe-interfaces-1-n1",
             "match": "type geometry interface",
-            "title": "Interface Definition",
-            "explanation": "Here's a basic interface for geometric shapes."
+            "title": "Implicit Satisfaction",
+            "explanation": "Interfaces in Go are satisfied implicitly: any type that implements `area()` and `perim()` is a `geometry`, with no `implements` keyword. This lets you define small interfaces at the *consumer* site.",
+            "contrast": "Similar to TypeScript structural typing, unlike nominal `implements` in Java."
           },
           {
             "id": "gbe-interfaces-1-n2",
-            "match": "type rect struct",
-            "title": "Struct Type",
-            "explanation": "For our example we'll implement this interface on rect and circle types."
+            "match": "if c, ok := g.(circle); ok",
+            "title": "Safe Type Assertion",
+            "explanation": "`g.(circle)` extracts the concrete value from an interface. Always use the comma-ok form (`c, ok := g.(circle)`) unless you are certain of the type—the single-value form panics on mismatch."
           }
         ]
       },
@@ -533,20 +573,23 @@
         "label": "Enums",
         "code": "package main\n\nimport \"fmt\"\n\ntype ServerState int\n\nconst (\n\tStateIdle ServerState = iota\n\tStateConnected\n\tStateError\n\tStateRetrying\n)\n\nvar stateName = map[ServerState]string{\n\tStateIdle:      \"idle\",\n\tStateConnected: \"connected\",\n\tStateError:     \"error\",\n\tStateRetrying:  \"retrying\",\n}\n\nfunc (ss ServerState) String() string {\n\treturn stateName[ss]\n}\n\nfunc main() {\n\tns := transition(StateIdle)\n\tfmt.Println(ns)\n\n\tns2 := transition(ns)\n\tfmt.Println(ns2)\n}\n\nfunc transition(s ServerState) ServerState {\n\tswitch s {\n\tcase StateIdle:\n\t\treturn StateConnected\n\tcase StateConnected, StateRetrying:\n\t\treturn StateIdle\n\tcase StateError:\n\t\treturn StateError\n\tdefault:\n\t\tpanic(fmt.Errorf(\"unknown state: %s\", s))\n\t}\n}",
         "fadeTargets": [
-          ":="
+          ":=",
+          "iota"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-enums-1-n1",
-            "match": "type ServerState int",
-            "title": "Our Enum Type",
-            "explanation": "Our enum type ServerState has an underlying int type."
+            "match": "StateIdle ServerState = iota",
+            "title": "Typed Enums with iota",
+            "explanation": "Go models enums by pairing a custom underlying type (`type ServerState int`) with a `const` block using `iota` (0, 1, 2...). The named type prevents callers from accidentally passing raw `int` values.",
+            "contrast": "Resets to `0` at each `const (` block and increments by 1 per constant spec."
           },
           {
             "id": "gbe-enums-1-n2",
-            "match": "const (",
-            "title": "The Possible Values",
-            "explanation": "The possible values for ServerState are defined as constants. The special keyword iota generates successive constant values automatically; in this case 0, 1, 2 and so on."
+            "match": "func (ss ServerState) String() string",
+            "title": "fmt.Stringer Interface",
+            "explanation": "Implementing `String() string` automatically satisfies `fmt.Stringer`, so `fmt.Println`, `fmt.Sprintf`, and logs print human-readable names (`\"connected\"`) instead of raw integers (`1`).",
+            "contrast": "Equivalent to `toString()` in Java/JS or `__str__` in Python."
           }
         ]
       },
@@ -562,16 +605,17 @@
         "curiosityNotes": [
           {
             "id": "gbe-struct-embedding-1-n1",
-            "match": "type container struct",
-            "title": "Struct Type",
-            "explanation": "A container embeds a base. An embedding looks like a field without a name."
+            "match": "base",
+            "occurrence": 2,
+            "title": "Composition Over Inheritance",
+            "explanation": "Embedding `base` without a field name promotes its fields (`co.num`) and methods (`co.describe()`) directly onto `container`. `container` also automatically satisfies any interface that `base` implements.",
+            "contrast": "Go has no classes or subclassing—embedding gives clean delegation without brittle inheritance hierarchies."
           },
           {
             "id": "gbe-struct-embedding-1-n2",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "When creating structs with literals, we have to initialize the embedding explicitly; here the embedded type serves as the field name.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "var d describer = co",
+            "title": "Promoted Interface Satisfaction",
+            "explanation": "Because `base` defines `describe() string`, embedding `base` makes `container` satisfy `describer` automatically. You can still access the inner struct explicitly via `co.base`."
           }
         ]
       },
@@ -583,21 +627,22 @@
         "code": "package main\n\nimport \"fmt\"\n\nfunc SlicesIndex[S ~[]E, E comparable](s S, v E) int {\n\tfor i := range s {\n\t\tif v == s[i] {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\ntype List[T any] struct {\n\thead, tail *element[T]\n}\n\ntype element[T any] struct {\n\tnext *element[T]\n\tval  T\n}\n\nfunc (lst *List[T]) Push(v T) {\n\tif lst.tail == nil {\n\t\tlst.head = &element[T]{val: v}\n\t\tlst.tail = lst.head\n\t} else {\n\t\tlst.tail.next = &element[T]{val: v}\n\t\tlst.tail = lst.tail.next\n\t}\n}\n\nfunc (lst *List[T]) AllElements() []T {\n\tvar elems []T\n\tfor e := lst.head; e != nil; e = e.next {\n\t\telems = append(elems, e.val)\n\t}\n\treturn elems\n}\n\nfunc main() {\n\tvar s = []string{\"foo\", \"bar\", \"zoo\"}\n\n\tfmt.Println(\"index of zoo:\", SlicesIndex(s, \"zoo\"))\n\n\t_ = SlicesIndex[[]string, string](s, \"zoo\")\n\n\tlst := List[int]{}\n\tlst.Push(10)\n\tlst.Push(13)\n\tlst.Push(23)\n\tfmt.Println(\"list:\", lst.AllElements())\n}",
         "fadeTargets": [
           ":=",
+          "append(",
           "range"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-generics-1-n1",
-            "match": "for i := range s",
-            "title": "Range Iteration",
-            "explanation": "As an example of a generic function, SlicesIndex takes a slice of any comparable type and an element of that type and returns the index of the first occurrence of v in s, or -1 if not present. = operators.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "[S ~[]E, E comparable]",
+            "title": "Type Constraints & Tilde (~)",
+            "explanation": "`comparable` constrains `E` to types supporting `==` and `!=`. The tilde in `~[]E` matches both `[]E` and any user-defined named type whose underlying type is `[]E`.",
+            "contrast": "Go generics use square brackets `[T any]` instead of angle brackets `<T>`."
           },
           {
             "id": "gbe-generics-1-n2",
-            "match": "type List[T any] struct {",
-            "title": "As An Example",
-            "explanation": "As an example of a generic type, List is a singly-linked list with values of any type."
+            "match": "SlicesIndex(s, \"zoo\")",
+            "title": "Type Argument Inference",
+            "explanation": "When calling generic functions, Go usually infers type arguments from the value arguments (`SlicesIndex(s, \"zoo\")`), so explicit instantiation (`SlicesIndex[[]string, string]`) is rarely needed."
           }
         ]
       }
@@ -617,20 +662,23 @@
         "fadeTargets": [
           ":=",
           "range",
-          "%w"
+          "%w",
+          "errors.Is("
         ],
         "curiosityNotes": [
           {
             "id": "gbe-errors-1-n1",
-            "match": "func f(arg int) (int, error) {",
-            "title": "By Convention Errors",
-            "explanation": "By convention, errors are the last return value and have type error, a built-in interface."
+            "match": "fmt.Errorf(\"making tea: %w\", ErrPower)",
+            "title": "Error Wrapping (%w)",
+            "explanation": "Using `%w` in `fmt.Errorf` adds human context while preserving the original error inside a wrap chain. Callers up the stack can still inspect the root cause without fragile string matching.",
+            "contrast": "Never compare wrapped errors with `==`; always use `errors.Is` or `errors.As`."
           },
           {
             "id": "gbe-errors-1-n2",
-            "match": "return -1, errors.New(\"can't work wi",
-            "title": "New Constructs A",
-            "explanation": "New constructs a basic error value with the given error message."
+            "match": "errors.Is(err, ErrOutOfTea)",
+            "title": "Unwrapping with errors.Is",
+            "explanation": "`errors.Is` walks the entire `%w` error chain to check whether any wrapped error matches a sentinel value like `ErrOutOfTea`. Define sentinel errors at package level with `var Err... = errors.New(...)`.",
+            "contrast": "Replaces catching specific exception subclasses in Java/Python."
           }
         ]
       },
@@ -647,15 +695,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-custom-errors-1-n1",
-            "match": "type argError struct",
-            "title": "Struct Type",
-            "explanation": "A custom error type usually has the suffix \"Error\"."
+            "match": "func (e *argError) Error() string",
+            "title": "The Built-In error Interface",
+            "explanation": "Go's `error` type is a single-method interface: `type error interface { Error() string }`. Any struct implementing `Error() string` can carry structured context (codes, fields, timestamps) as an error.",
+            "contrast": "Pointer receivers (`*argError`) are standard for custom errors so interface comparisons compare identity safely."
           },
           {
             "id": "gbe-custom-errors-1-n2",
-            "match": "func (e *argError) Error",
-            "title": "Method Receiver",
-            "explanation": "Adding this Error method makes argError implement the error interface."
+            "match": "errors.AsType[*argError](err)",
+            "title": "Typed Error Extraction",
+            "explanation": "`errors.AsType[T](err)` unwraps an error chain and returns `(val, true)` if any error matches concrete type `T`. Use `errors.Is` for sentinel values and `errors.AsType`/`errors.As` for structured error types."
           }
         ]
       },
@@ -673,15 +722,16 @@
           {
             "id": "gbe-panic-1-n1",
             "match": "panic(\"a problem\")",
-            "title": "Well Use Panic",
-            "explanation": "We'll use panic throughout this site to check for unexpected errors. This is the only program on the site designed to panic."
+            "title": "Panic ≠ Exception",
+            "explanation": "`panic` aborts normal execution, unwinds deferred calls, and crashes the program. Reserve `panic` for truly unrecoverable programmer bugs or impossible invariants—return `error` for expected failures.",
+            "contrast": "Unlike `throw`/`raise` in JS/Java/Python, panics are NOT idiomatic control flow in Go."
           },
           {
             "id": "gbe-panic-1-n2",
             "match": "if err != nil",
-            "title": "Error Check",
-            "explanation": "A common use of panic is to abort if a function returns an error value that we don't know how to (or want to) handle. Here's an example of panicking if we get an unexpected error when creating a new file.",
-            "contrast": "Go returns errors as ordinary values instead of throwing hidden exceptions up the call stack."
+            "title": "Explicit Error Handling",
+            "explanation": "Checking `if err != nil` right at the call site makes failure paths visible and keeps the happy path unindented (early return). Avoid hiding errors or ignoring them with `_`.",
+            "contrast": "Go trades verbose `if err != nil` checks for zero hidden exception control flow."
           }
         ]
       },
@@ -699,16 +749,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-defer-1-n1",
-            "match": "func main() {",
-            "title": "Suppose We Wanted",
-            "explanation": "Suppose we wanted to create a file, write to it, and then close when we're done. Here's how we could do that with defer."
+            "match": "defer closeFile(f)",
+            "title": "Function-Scoped Cleanup",
+            "explanation": "`defer` schedules a call to run right before the enclosing function returns—even if a panic occurs. Arguments (`f`) are evaluated immediately when `defer` executes, and multiple defers run in LIFO (stack) order.",
+            "contrast": "Replaces `try/finally` in Java/JS and `with` context managers in Python."
           },
           {
             "id": "gbe-defer-1-n2",
-            "match": "defer closeFile(f)",
-            "title": "Deferred Cleanup",
-            "explanation": "Immediately after getting a file object with createFile, we defer the closing of that file with closeFile. This will be executed at the end of the enclosing function (main), after writeFile has finished.",
-            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+            "match": "err := f.Close()",
+            "title": "Check Close Errors on Writes",
+            "explanation": "Closing a file that was written to can surface buffered I/O flush errors, so production code checks `f.Close()` errors rather than blindly ignoring them."
           }
         ]
       },
@@ -725,16 +775,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-recover-1-n1",
-            "match": "func mayPanic() {",
-            "title": "This Function Panics",
-            "explanation": "This function panics."
+            "match": "defer func()",
+            "title": "Recover Requires Defer",
+            "explanation": "`recover()` only catches a panic when called directly inside a deferred function. Calling `recover()` during normal execution (or outside a `defer`) simply returns `nil`.",
+            "contrast": "Used mainly at boundaries like HTTP server handlers so one bad request cannot crash the whole server."
           },
           {
             "id": "gbe-recover-1-n2",
-            "match": "defer func()",
-            "title": "Deferred Cleanup",
-            "explanation": "recover must be called within a deferred function. When the enclosing function panics, the defer will activate and a recover call within it will catch the panic.",
-            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+            "match": "if r := recover(); r != nil",
+            "title": "Contain, Don't Abuse Recover",
+            "explanation": "After a panic is recovered, execution resumes at the caller of the panicking function—lines after `mayPanic()` inside `main` still do not run. Prefer returning `error` over `panic`/`recover`."
           }
         ]
       }
@@ -760,16 +810,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-goroutines-1-n1",
-            "match": "f(\"direct\")",
-            "title": "Suppose We Have",
-            "explanation": "Suppose we have a function call f(s). Here's how we'd call that in the usual way, running it synchronously."
+            "match": "go f(\"goroutine\")",
+            "title": "Lightweight Goroutines",
+            "explanation": "Prefixing any function call with `go` launches it concurrently on Go's M:N scheduler. Goroutines start with ~2 KB stacks, so spinning up thousands costs almost nothing.",
+            "contrast": "Unlike OS threads in Java or viral `async`/`await` function coloring in JS/Python."
           },
           {
             "id": "gbe-goroutines-1-n2",
-            "match": "go f(\"goroutine\")",
-            "title": "Goroutine Launch",
-            "explanation": "To invoke this function in a goroutine, use go f(s). This new goroutine will execute concurrently with the calling one.",
-            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+            "match": "time.Sleep(time.Second)",
+            "title": "Main Exit Kills Goroutines",
+            "explanation": "When `main()` returns, the entire process exits immediately without waiting for background goroutines. Real programs synchronize with `sync.WaitGroup` or channels instead of `time.Sleep`."
           }
         ]
       },
@@ -789,16 +839,15 @@
           {
             "id": "gbe-channels-1-n1",
             "match": "make(chan string)",
-            "title": "Channel Creation",
-            "explanation": "Create a new channel with make(chan val-type). Channels are typed by the values they convey.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "title": "Unbuffered Rendezvous",
+            "explanation": "An unbuffered channel (`make(chan T)`) has zero capacity: a send blocks until another goroutine is ready to receive, and vice versa. That handoff synchronizes both goroutines automatically.",
+            "contrast": "Channels embody Go's proverb: \"Share memory by communicating, not by sharing memory.\""
           },
           {
             "id": "gbe-channels-1-n2",
-            "match": "go func()",
-            "title": "Goroutine Launch",
-            "explanation": "Send a value into a channel using the channel <- syntax. Here we send \"ping\" to the messages channel we made above, from a new goroutine.",
-            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+            "match": "msg := <-messages",
+            "title": "Arrow Shows Data Direction",
+            "explanation": "The `<-` arrow always points in the direction data flows: `ch <- v` sends into `ch`, while `v := <-ch` receives out of `ch`. Channels are strongly typed by their element type."
           }
         ]
       },
@@ -817,15 +866,15 @@
           {
             "id": "gbe-channel-buffering-1-n1",
             "match": "make(chan string, 2)",
-            "title": "Buffered Channel",
-            "explanation": "Here we make a channel of strings buffering up to 2 values.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "title": "Buffered Channel Capacity",
+            "explanation": "Passing a capacity (`make(chan T, 2)`) lets up to 2 sends proceed without a waiting receiver. Once the buffer is full, further sends block until a receiver drains space—giving built-in backpressure.",
+            "contrast": "Unlike unbounded JS event queues, Go forces you to choose an explicit bound."
           },
           {
             "id": "gbe-channel-buffering-1-n2",
             "match": "messages <- \"buffered\"",
-            "title": "Channel Operation",
-            "explanation": "Because this channel is buffered, we can send these values into the channel without a corresponding concurrent receive."
+            "title": "FIFO Ordering Guarantee",
+            "explanation": "Channels are strictly first-in, first-out (FIFO) queues. Sending `\"buffered\"` then `\"channel\"` guarantees receivers read `\"buffered\"` first and `\"channel\"` second."
           }
         ]
       },
@@ -844,15 +893,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-channel-synchronization-1-n1",
-            "match": "func worker(done chan bool) {",
-            "title": "This Is The",
-            "explanation": "This is the function we'll run in a goroutine. The done channel will be used to notify another goroutine that this function's work is done."
+            "match": "done := make(chan bool, 1)",
+            "title": "Completion Signaling",
+            "explanation": "A channel can act as a lightweight completion signal between goroutines. Buffering with size 1 ensures the worker never blocks forever if the receiver exits early.",
+            "contrast": "In idiomatic Go, `chan struct{}` is often used instead of `chan bool` since `struct{}` takes 0 bytes."
           },
           {
             "id": "gbe-channel-synchronization-1-n2",
-            "match": "done <- true",
-            "title": "Channel Operation",
-            "explanation": "Send a value to notify that we're done."
+            "match": "<-done",
+            "title": "Blocking Receive Barrier",
+            "explanation": "A bare `<-done` blocks the current goroutine until a value arrives (or the channel is closed), discarding the value. For waiting on multiple goroutines, prefer `sync.WaitGroup`."
           }
         ]
       },
@@ -870,15 +920,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-channel-directions-1-n1",
-            "match": "chan<- string, msg string) {",
-            "title": "Channel Operation",
-            "explanation": "This ping function only accepts a channel for sending values. It would be a compile-time error to try to receive on this channel."
+            "match": "pings chan<- string",
+            "title": "Send-Only Channel (chan<-)",
+            "explanation": "Restricting a parameter to `chan<- T` lets the function only send (and close)—attempting to receive is a compile-time error. Bidirectional channels convert to directional ones automatically at call sites."
           },
           {
             "id": "gbe-channel-directions-1-n2",
-            "match": "<-chan",
-            "title": "Channel Operation",
-            "explanation": "The pong function accepts one channel for receives (pings) and a second for sends (pongs)."
+            "match": "pings <-chan string",
+            "title": "Receive-Only Channel (<-chan)",
+            "explanation": "Restricting a parameter to `<-chan T` guarantees the function only reads from the channel and cannot accidentally send or close it. Directional types document ownership right in the signature."
           }
         ]
       },
@@ -899,17 +949,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-select-1-n1",
-            "match": "make(chan string)",
-            "title": "Channel Creation",
-            "explanation": "For our example we'll select across two channels.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "select {",
+            "title": "Multiplexing Channels",
+            "explanation": "`select` blocks until one of its channel cases is ready, then runs that case. If multiple cases are ready at the same time, Go picks one uniformly at random to prevent starvation.",
+            "contrast": "Looks like `switch`, but waits on concurrent channel readiness rather than values."
           },
           {
             "id": "gbe-select-1-n2",
-            "match": "go func()",
-            "title": "Goroutine Launch",
-            "explanation": "g. blocking RPC operations executing in concurrent goroutines.",
-            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+            "match": "case msg1 := <-c1:",
+            "title": "First-Ready Wins",
+            "explanation": "Wrapping `select` in a loop lets a goroutine coordinate multiple independent event sources (results, cancellations, ticks) in a single thread-safe place."
           }
         ]
       },
@@ -929,17 +978,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-timeouts-1-n1",
-            "match": "make(chan string, 1)",
-            "title": "Buffered Channel",
-            "explanation": "For our example, suppose we're executing an external call that returns its result on a channel c1 after 2s. Note that the channel is buffered, so the send in the goroutine is nonblocking.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "case <-time.After(1 * time.Second):",
+            "title": "Select Timeout Pattern",
+            "explanation": "`time.After(d)` returns a channel that receives after duration `d`, letting `select` race an operation against a deadline. Inside tight loops, prefer `time.NewTimer` (or `context.WithTimeout`) to avoid timer allocation overhead.",
+            "contrast": "Replaces `Promise.race([op, timeout])` in JS with built-in language syntax."
           },
           {
             "id": "gbe-timeouts-1-n2",
-            "match": "select {",
-            "title": "Channel Select",
-            "explanation": "Here's the select implementing a timeout. After awaits a value to be sent after the timeout of 1s.",
-            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+            "match": "c1 := make(chan string, 1)",
+            "title": "Buffer Prevents Goroutine Leak",
+            "explanation": "Buffering `c1` with capacity 1 is critical here: if the timeout fires first and nobody reads `c1`, the background goroutine can still send its result and exit instead of leaking forever."
           }
         ]
       },
@@ -958,10 +1006,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-non-blocking-channel-operations-1-n1",
-            "match": "select {",
-            "title": "Channel Select",
-            "explanation": "Here's a non-blocking receive. If a value is available on messages then select will take the <-messages case with that value.",
-            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+            "match": "default:",
+            "title": "Non-Blocking Select",
+            "explanation": "Adding a `default` branch makes `select` immediately non-blocking: if no channel case is ready right now, `default` runs instead of waiting. This works for both non-blocking receives and sends."
+          },
+          {
+            "id": "gbe-non-blocking-channel-operations-1-n2",
+            "match": "case messages <- msg:",
+            "title": "Try-Send Without Blocking",
+            "explanation": "Putting a send (`messages <- msg`) in a `select` with `default` attempts to deliver the value only if a receiver (or buffer slot) is immediately available—useful for dropping overflow metrics or heartbeats."
           }
         ]
       },
@@ -976,22 +1029,21 @@
           "go func",
           "<-",
           "make(chan",
+          ", more :=",
           ", ok :="
         ],
         "curiosityNotes": [
           {
             "id": "gbe-closing-channels-1-n1",
-            "match": "make(chan int, 5)",
-            "title": "Buffered Channel",
-            "explanation": "In this example we'll use a jobs channel to communicate work to be done from the main() goroutine to a worker goroutine. When we have no more jobs for the worker we'll close the jobs channel.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "j, more := <-jobs",
+            "title": "Comma-Ok Channel Receive",
+            "explanation": "Receiving with two values (`v, ok := <-ch`) reports whether `ch` is still open: `ok` becomes `false` (and `v` is the zero value) only after the channel is closed AND all buffered values are drained."
           },
           {
             "id": "gbe-closing-channels-1-n2",
-            "match": "go func()",
-            "title": "Goroutine Launch",
-            "explanation": "Here's the worker goroutine. It repeatedly receives from jobs with j, more := <-jobs.",
-            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+            "match": "close(jobs)",
+            "title": "Sender Closes, Never Receiver",
+            "explanation": "Closing a channel broadcasts completion to all receivers. Only the sender should close a channel—sending on or double-closing a closed channel panics, whereas receiving from a closed channel never blocks."
           }
         ]
       },
@@ -1005,22 +1057,21 @@
           ":=",
           "<-",
           "make(chan",
-          "range"
+          "range",
+          "close("
         ],
         "curiosityNotes": [
           {
             "id": "gbe-range-over-channels-1-n1",
-            "match": "make(chan string, 2)",
-            "title": "Buffered Channel",
-            "explanation": "We'll iterate over 2 values in the queue channel.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "for elem := range queue",
+            "title": "Drain Until Closed",
+            "explanation": "`for v := range ch` receives values in a loop until `ch` is closed and drained, then exits cleanly. Forgetting to `close(ch)` on the sender side will cause this loop to block forever (deadlock)."
           },
           {
             "id": "gbe-range-over-channels-1-n2",
-            "match": "for elem := range queue",
-            "title": "Range Iteration",
-            "explanation": "This range iterates over each element as it's received from queue. Because we closed the channel above, the iteration terminates after receiving the 2 elements.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "close(queue)",
+            "title": "Closing Preserves Buffered Items",
+            "explanation": "Closing a buffered channel does not discard items already inside it. Receivers continue reading `\"one\"` and `\"two\"` in order before the `range` loop terminates."
           }
         ]
       }
@@ -1045,16 +1096,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-timers-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "Timers represent a single event in the future. You tell the timer how long you want to wait, and it provides a channel that will be notified at that time.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "time.NewTimer(2 * time.Second)",
+            "title": "Cancelable One-Shot Timer",
+            "explanation": "Unlike `time.Sleep`, a `time.Timer` fires on a channel (`timer.C`) so you can `select` on it or cancel it early with `Stop()`."
           },
           {
             "id": "gbe-timers-1-n2",
-            "match": "<-timer1",
-            "title": "Channel Operation",
-            "explanation": "C blocks on the timer's channel C until it sends a value indicating that the timer fired."
+            "match": "timer2.Stop()",
+            "title": "Stop Returns Whether Canceled",
+            "explanation": "`timer.Stop()` prevents the timer from firing and returns `true` if it stopped the timer before expiry, or `false` if it had already fired or been stopped."
           }
         ]
       },
@@ -1074,16 +1124,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-tickers-1-n1",
-            "match": "make(chan bool)",
-            "title": "Channel Creation",
-            "explanation": "Tickers use a similar mechanism to timers: a channel that is sent values. Here we'll use the select builtin on the channel to await the values as they arrive every 500ms.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "time.NewTicker(500 * time.Millisecond)",
+            "title": "Repeating Periodic Ticker",
+            "explanation": "`time.NewTicker` sends the current time on `ticker.C` at fixed intervals, dropping ticks if the receiver falls behind so work does not pile up.",
+            "contrast": "Similar to JS `setInterval`, but synchronized cleanly through a channel."
           },
           {
             "id": "gbe-tickers-1-n2",
-            "match": "done <- true",
-            "title": "Channel Operation",
-            "explanation": "Tickers can be stopped like timers. Once a ticker is stopped it won't receive any more values on its channel."
+            "match": "ticker.Stop()",
+            "title": "Always Stop Tickers",
+            "explanation": "Always `defer ticker.Stop()` when you create a ticker—and note that `Stop()` does not close `ticker.C`, so pair it with a `done` channel or `context.Context` to exit the loop."
           }
         ]
       },
@@ -1098,21 +1148,21 @@
           "go worker",
           "<-",
           "make(chan",
-          "range"
+          "range",
+          "close("
         ],
         "curiosityNotes": [
           {
             "id": "gbe-worker-pools-1-n1",
-            "match": "jobs <-chan int, results chan<- int) {",
-            "title": "Channel Operation",
-            "explanation": "Here's the worker, of which we'll run several concurrent instances. These workers will receive work on the jobs channel and send the corresponding results on results."
+            "match": "for w := 1; w <= 3; w++",
+            "title": "Bounded Concurrency Pool",
+            "explanation": "Spawning a fixed number of workers reading from one shared `jobs` channel caps concurrency cleanly. Go automatically distributes each job to whichever worker is free next (fan-out)."
           },
           {
             "id": "gbe-worker-pools-1-n2",
-            "match": "make(chan int, numJobs)",
-            "title": "Buffered Channel",
-            "explanation": "In order to use our pool of workers we need to send them work and collect their results. We make 2 channels for this.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "close(jobs)",
+            "title": "Close to Shut Down Workers",
+            "explanation": "Because every worker loops with `for j := range jobs`, closing `jobs` after enqueuing all work cleanly terminates all 3 worker goroutines once the queue empties."
           }
         ]
       },
@@ -1123,20 +1173,23 @@
         "label": "WaitGroups",
         "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc worker(id int) {\n\tfmt.Printf(\"Worker %d starting\\n\", id)\n\n\ttime.Sleep(time.Second)\n\tfmt.Printf(\"Worker %d done\\n\", id)\n}\n\nfunc main() {\n\n\tvar wg sync.WaitGroup\n\n\tfor i := 1; i <= 5; i++ {\n\t\twg.Go(func() {\n\t\t\tworker(i)\n\t\t})\n\t}\n\n\twg.Wait()\n\n}",
         "fadeTargets": [
-          ":="
+          ":=",
+          "wg.Go(",
+          "wg.Wait()"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-waitgroups-1-n1",
-            "match": "func worker(id int) {",
-            "title": "This Is The",
-            "explanation": "This is the function we'll run in every goroutine."
+            "match": "var wg sync.WaitGroup",
+            "title": "Zero-Value WaitGroup",
+            "explanation": "`sync.WaitGroup` tracks a group of goroutines until all finish. Its zero value is ready to use immediately—never copy a `WaitGroup` by value after first use (pass `*sync.WaitGroup` if needed)."
           },
           {
             "id": "gbe-waitgroups-1-n2",
-            "match": "time.Sleep(time.Second)",
-            "title": "Sleep To Simulate",
-            "explanation": "Sleep to simulate an expensive task."
+            "match": "wg.Go(func()",
+            "title": "Modern wg.Go (Go 1.25+)",
+            "explanation": "`wg.Go(fn)` increments the counter, launches `fn` in a goroutine, and calls `wg.Done()` automatically when `fn` returns—eliminating classic `Add`/`defer Done` placement bugs.",
+            "contrast": "Also pairs with Go 1.22+ per-iteration loop variables, so capturing `i` in the closure is race-free."
           }
         ]
       },
@@ -1151,22 +1204,21 @@
           "go func",
           "<-",
           "make(chan",
-          "range"
+          "range",
+          "close("
         ],
         "curiosityNotes": [
           {
             "id": "gbe-rate-limiting-1-n1",
-            "match": "make(chan int, 5)",
-            "title": "Buffered Channel",
-            "explanation": "First we'll look at basic rate limiting. Suppose we want to limit our handling of incoming requests.",
-            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+            "match": "time.Tick(200 * time.Millisecond)",
+            "title": "Channel-Based Rate Limiter",
+            "explanation": "Blocking on `<-limiter` before each request throttles throughput to one event per tick. For long-lived services where the limiter must be shut down, use `time.NewTicker` (or `x/time/rate`) so it can be stopped."
           },
           {
             "id": "gbe-rate-limiting-1-n2",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "This limiter channel will receive a value every 200 milliseconds. This is the regulator in our rate limiting scheme.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "make(chan time.Time, 3)",
+            "title": "Token-Bucket Bursts",
+            "explanation": "Pre-filling a buffered channel of size 3 creates a simple token bucket: up to 3 requests pass immediately, and subsequent requests are paced by the background refill goroutine."
           }
         ]
       },
@@ -1177,20 +1229,23 @@
         "label": "Atomic Counters",
         "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\n\tvar ops atomic.Uint64\n\n\tvar wg sync.WaitGroup\n\n\tfor range 50 {\n\t\twg.Go(func() {\n\t\t\tfor range 1000 {\n\t\t\t\tops.Add(1)\n\t\t\t}\n\t\t})\n\t}\n\n\twg.Wait()\n\n\tfmt.Println(\"ops:\", ops.Load())\n}",
         "fadeTargets": [
-          "range"
+          "range",
+          "wg.Go(",
+          "wg.Wait()"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-atomic-counters-1-n1",
             "match": "var ops atomic.Uint64",
-            "title": "Well Use An",
-            "explanation": "We'll use an atomic integer type to represent our (always-positive) counter."
+            "title": "Lock-Free Atomic Types",
+            "explanation": "`atomic.Uint64` provides hardware-level thread-safe increments (`Add`) and reads (`Load`) without a mutex. Plain `ops++` across goroutines is a data race.",
+            "contrast": "Prefer `sync/atomic` for single counters or flags; use `sync.Mutex` for multi-field invariants."
           },
           {
             "id": "gbe-atomic-counters-1-n2",
-            "match": "var wg sync.WaitGroup",
-            "title": "A WaitGroup Will",
-            "explanation": "A WaitGroup will help us wait for all goroutines to finish their work."
+            "match": "ops.Load()",
+            "title": "Race-Free Reads with Load()",
+            "explanation": "Always read atomic values through `.Load()` rather than direct field access. Run `go test -race` to automatically catch unprotected concurrent reads and writes."
           }
         ]
       },
@@ -1203,21 +1258,23 @@
         "fadeTargets": [
           ":=",
           "defer",
-          "range"
+          "range",
+          "wg.Go(",
+          "wg.Wait()"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-mutexes-1-n1",
-            "match": "type Container struct",
-            "title": "Struct Type",
-            "explanation": "Container holds a map of counters; since we want to update it concurrently from multiple goroutines, we add a Mutex to synchronize access."
+            "match": "c.mu.Lock()",
+            "title": "Protect Shared Maps with Mutex",
+            "explanation": "Go maps are NOT safe for concurrent writes—concurrent map writes crash the runtime. Embedding or pairing a `sync.Mutex` beside the data it guards is the standard Go pattern.",
+            "contrast": "Never copy a struct containing a `sync.Mutex` by value—always use pointer receivers (`*Container`)."
           },
           {
             "id": "gbe-mutexes-1-n2",
             "match": "defer c.mu.Unlock()",
-            "title": "Deferred Cleanup",
-            "explanation": "Lock the mutex before accessing counters; unlock it at the end of the function using a defer statement.",
-            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+            "title": "Lock + Defer Unlock Idiom",
+            "explanation": "Pairing `c.mu.Lock()` with `defer c.mu.Unlock()` on the very next line guarantees the lock is released on every return path and even on panic, preventing deadlocks."
           }
         ]
       },
@@ -1232,21 +1289,22 @@
           "go func",
           "<-",
           "make(chan",
-          "range",
-          "select {"
+          "make(map[",
+          "range"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-stateful-goroutines-1-n1",
-            "match": "type readOp struct",
-            "title": "Struct Type",
-            "explanation": "In this example our state will be owned by a single goroutine. This will guarantee that the data is never corrupted with concurrent access."
+            "match": "var state = make(map[int]int)",
+            "title": "Single-Owner Confinement",
+            "explanation": "Keeping `state` local to one goroutine guarantees zero data races without any mutex: other goroutines send request structs (`readOp`/`writeOp`) over channels to interact with it.",
+            "contrast": "Compare with `sync.Mutex`: mutexes are simpler for pure shared-memory maps, while actor goroutines shine for stateful I/O pipelines."
           },
           {
             "id": "gbe-stateful-goroutines-1-n2",
-            "match": "var readOps atomic.Uint64",
-            "title": "As Before Well",
-            "explanation": "As before we'll count how many operations we perform."
+            "match": "resp chan int",
+            "title": "Reply-Channel Pattern",
+            "explanation": "Embedding a per-request response channel (`resp chan int`) inside the request struct lets the owning goroutine send the answer directly back to the exact caller that asked."
           }
         ]
       }
@@ -1269,15 +1327,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-json-1-n1",
-            "match": "type response1 struct",
-            "title": "Struct Type",
-            "explanation": "We'll use these two structs to demonstrate encoding and decoding of custom types below."
+            "match": "`json:\"page\"`",
+            "title": "Exported Fields & Struct Tags",
+            "explanation": "`encoding/json` only marshals/unmarshals exported (capitalized) struct fields. Backtick struct tags like `` `json:\"page\"` `` customize JSON key names without renaming Go fields.",
+            "contrast": "Unexported lowercase fields are silently skipped during JSON serialization."
           },
           {
             "id": "gbe-json-1-n2",
-            "match": "type response2 struct",
-            "title": "Struct Type",
-            "explanation": "Only exported fields will be encoded/decoded in JSON. Fields must start with capital letters to be exported."
+            "match": "json.Unmarshal(byt, &dat)",
+            "title": "Pass a Pointer to Unmarshal",
+            "explanation": "`json.Unmarshal` requires a pointer (`&dat` or `&res`) so it can populate your variable. When decoding into `map[string]any`, JSON numbers always become `float64`—prefer typed structs whenever the schema is known."
           }
         ]
       },
@@ -1293,16 +1352,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-time-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "We'll start by getting the current time.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "time.Date(",
+            "title": "Explicit Time Zones & Locations",
+            "explanation": "Every `time.Time` value carries a `Location` (such as `time.UTC` or `time.Local`). Store and compare timestamps in UTC internally, converting to local time only at display boundaries."
           },
           {
             "id": "gbe-time-1-n2",
-            "match": "p(then.Year())",
-            "title": "You Can Extract",
-            "explanation": "You can extract the various components of the time value as expected."
+            "match": "now.Sub(then)",
+            "title": "Time vs Duration Arithmetic",
+            "explanation": "Subtracting two `time.Time` values with `Sub` returns a `time.Duration` (nanoseconds under the hood). Shift a timestamp forward or backward using `t.Add(d)` or `t.Add(-d)`."
           }
         ]
       },
@@ -1319,16 +1377,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-reading-files-1-n1",
-            "match": "func check(e error) {",
-            "title": "Reading Files Requires",
-            "explanation": "Reading files requires checking most calls for errors. This helper will streamline our error checks below."
+            "match": "os.ReadFile(path)",
+            "title": "Slurp vs Streaming Reads",
+            "explanation": "`os.ReadFile` loads an entire file into a `[]byte` in one call—ideal for small config files. For large files, open with `os.Open` and stream chunks via `io.Reader` or `bufio.NewReader`."
           },
           {
             "id": "gbe-reading-files-1-n2",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "Perhaps the most basic file reading task is slurping a file's entire contents into memory.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "bufio.NewReader(f)",
+            "title": "Buffered I/O Reduces Syscalls",
+            "explanation": "Wrapping an `*os.File` in `bufio.NewReader` batches small reads in memory to cut down OS syscalls and adds helpers like `Peek`, `ReadString`, and `ReadBytes`."
           }
         ]
       },
@@ -1345,17 +1402,15 @@
         "curiosityNotes": [
           {
             "id": "gbe-writing-files-1-n1",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "To start, here's how to dump a string (or just bytes) into a file.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "defer f.Close()",
+            "title": "Defer Close Right After Open",
+            "explanation": "Immediately deferring `f.Close()` right after checking `os.Create` errors keeps open and close paired visually and guarantees file descriptors are never leaked."
           },
           {
             "id": "gbe-writing-files-1-n2",
-            "match": "defer f.Close()",
-            "title": "Deferred Cleanup",
-            "explanation": "It's idiomatic to defer a Close immediately after opening a file.",
-            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+            "match": "w.Flush()",
+            "title": "Flush Buffered Writers",
+            "explanation": "`bufio.NewWriter` holds writes in an in-memory buffer for speed—if you forget `w.Flush()` before closing the file, buffered bytes are silently lost."
           }
         ]
       },
@@ -1373,16 +1428,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-http-client-1-n1",
-            "match": "if err != nil",
-            "title": "Error Check",
-            "explanation": "Issue an HTTP GET request to a server. DefaultClient object which has useful default settings.",
-            "contrast": "Go returns errors as ordinary values instead of throwing hidden exceptions up the call stack."
+            "match": "defer resp.Body.Close()",
+            "title": "Always Close resp.Body",
+            "explanation": "Always `defer resp.Body.Close()` after verifying `err == nil`. Leaving HTTP response bodies unclosed leaks TCP connections and breaks HTTP keep-alive connection pooling.",
+            "contrast": "In production, create an `&http.Client{Timeout: ...}` instead of `http.Get`, which has no timeout by default."
           },
           {
             "id": "gbe-http-client-1-n2",
-            "match": "fmt.Println(\"Response status:\", resp",
-            "title": "Print The HTTP",
-            "explanation": "Print the HTTP response status."
+            "match": "if err := scanner.Err(); err != nil",
+            "title": "Check scanner.Err() After Loop",
+            "explanation": "`bufio.Scanner.Scan()` returns `false` on both normal EOF and I/O errors. Always check `scanner.Err()` after the loop finishes so network read failures are not silently ignored."
           }
         ]
       },
@@ -1399,15 +1454,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-http-server-1-n1",
-            "match": "func hello(w http.ResponseWriter, re",
-            "title": "A Fundamental Concept",
-            "explanation": "A fundamental concept in net/http servers is *handlers*. Handler interface."
+            "match": "w http.ResponseWriter, req *http.Request",
+            "title": "Standard HTTP Handler Signature",
+            "explanation": "Every `net/http` handler takes `(w http.ResponseWriter, req *http.Request)`. Because `w` implements `io.Writer`, standard tools like `fmt.Fprintf` and `json.NewEncoder(w)` write directly to the HTTP response.",
+            "contrast": "Each incoming request runs in its own goroutine automatically—no async event loop needed."
           },
           {
             "id": "gbe-http-server-1-n2",
-            "match": "fmt.Fprintf(w, \"hello\\n\")",
-            "title": "Request As Arguments",
-            "explanation": "Request as arguments. The response writer is used to fill in the HTTP response."
+            "match": "http.ListenAndServe(\":8090\", nil)",
+            "title": "DefaultServeMux & Blocking Serve",
+            "explanation": "Passing `nil` as the handler uses `http.DefaultServeMux`, where `http.HandleFunc` registered your routes. `ListenAndServe` blocks until the server fails, so production code checks its returned error."
           }
         ]
       },
@@ -1421,22 +1477,22 @@
           ":=",
           "defer",
           "<-",
-          "select {"
+          "select {",
+          "ctx.Done()"
         ],
         "curiosityNotes": [
           {
             "id": "gbe-context-1-n1",
-            "match": "defer",
-            "title": "Deferred Cleanup",
-            "explanation": "Context is created for each request by the net/http machinery, and is available with the Context() method.",
-            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+            "match": "ctx := req.Context()",
+            "title": "Request-Scoped Context",
+            "explanation": "Every `http.Request` carries a `context.Context` that cancels automatically if the client disconnects or the request times out. Pass `ctx` as the first parameter down into DB and RPC calls.",
+            "contrast": "Replaces JS `AbortController` / `AbortSignal` as a universal, stdlib-wide cancellation contract."
           },
           {
             "id": "gbe-context-1-n2",
-            "match": "select {",
-            "title": "Channel Select",
-            "explanation": "Wait for a few seconds before sending a reply to the client. This could simulate some work the server is doing.",
-            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+            "match": "case <-ctx.Done():",
+            "title": "Cooperative Cancellation",
+            "explanation": "Selecting on `<-ctx.Done()` lets long-running work abort cleanly the moment a caller cancels. Read `ctx.Err()` to distinguish `context.Canceled` from `context.DeadlineExceeded`."
           }
         ]
       },
@@ -1453,16 +1509,16 @@
         "curiosityNotes": [
           {
             "id": "gbe-testing-and-benchmarking-1-n1",
-            "match": "func IntMin(a, b int) int {",
-            "title": "Well Be Testing",
-            "explanation": "We'll be testing this simple implementation of an integer minimum. go."
+            "match": "t.Run(testname, func(t *testing.T)",
+            "title": "Table-Driven Subtests",
+            "explanation": "Defining a slice of anonymous test structs and running each case via `t.Run` is Go's signature testing idiom. Each subtest gets its own name, failure isolation, and can be filtered with `go test -run`.",
+            "contrast": "Replaces `@ParameterizedTest` in JUnit or `test.each` in Jest with plain Go syntax."
           },
           {
             "id": "gbe-testing-and-benchmarking-1-n2",
-            "match": ":=",
-            "title": "Short Declaration",
-            "explanation": "A test is created by writing a function with a name beginning with Test.",
-            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+            "match": "for b.Loop()",
+            "title": "Modern Benchmark Loop (Go 1.24+)",
+            "explanation": "`for b.Loop()` runs the code under test as many times as needed for a stable timing measurement while automatically excluding setup and preventing compiler dead-code elimination."
           }
         ]
       }

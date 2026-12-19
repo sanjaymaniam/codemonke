@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { CuriosityNote, Groove, GrooveId, Snippet } from '../src/types/index.js';
+import { CURATED_NOTES_BY_SLUG } from './curated-notes.js';
 
 const GBE_DIR = path.resolve(process.cwd(), '.gobyexample/examples');
 const OUT_FILE = path.resolve(process.cwd(), 'src/data/grooves.json');
@@ -100,11 +101,19 @@ const GO_IDIOM_PATTERNS: Record<string, RegExp> = {
   'chan-send-recv': /<-/g,
   'make-chan': /make\(chan\b/g,
   'make-slice': /make\(\[\]/g,
+  'make-map': /make\(map\[/g,
+  'append-slice': /\bappend\(/g,
   'range-loop': /\brange\b/g,
-  'comma-ok': /,\s*ok\s*:=/g,
+  'comma-ok': /,\s*(?:ok|more|prs)\s*:=/g,
   'struct-empty': /struct\{\}\{\}/g,
   select: /\bselect\s*\{/g,
   'fmt-errorf-w': /%w/g,
+  'errors-is': /\berrors\.Is\(/g,
+  'wg-go': /\bwg\.Go\(/g,
+  'wg-wait': /\bwg\.Wait\(\)/g,
+  'ctx-done': /\bctx\.Done\(\)/g,
+  'close-chan': /\bclose\(/g,
+  iota: /\biota\b/g,
 };
 
 const CONTRAST_BY_MATCH: Array<{ test: RegExp; contrast: string }> = [
@@ -281,6 +290,21 @@ function stripCommentsAndExtractNotes(
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
+
+  const curated = CURATED_NOTES_BY_SLUG[slug];
+  if (curated && curated.length > 0) {
+    const curatedNotes: CuriosityNote[] = [];
+    curated.forEach((seed, idx) => {
+      if (!code.includes(seed.match)) {
+        throw new Error(`Curated note match not found in ${slug}: ${JSON.stringify(seed.match)}`);
+      }
+      curatedNotes.push({
+        id: `gbe-${slug}-1-n${idx + 1}`,
+        ...seed,
+      });
+    });
+    return { code, curiosityNotes: curatedNotes };
+  }
 
   const curiosityNotes: CuriosityNote[] = [];
   let noteSeq = 0;
