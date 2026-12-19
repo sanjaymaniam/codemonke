@@ -1,0 +1,95 @@
+/* Theme palettes: Tokyo Night (default), Catppuccin Mocha, Gruvbox Dark */
+
+:root,
+[data-theme='tokyo-night'] {
+  --bg: #1a1b26;
+  --surface: #24283b;
+  --surface-elevated: #292e42;
+  --border: rgba(169, 177, 214, 0.12);
+  --text: #c0caf5;
+  --text-muted: #787c99;
+  --text-dim: #565f89;
+  --ghost: #4b5263;
+  --accent: #7aa2f7;
+  --accent-soft: rgba(122, 162, 247, 0.14);
+  --caret: #7aa2f7;
+  --error-bg: rgba(247, 118, 142, 0.24);
+  --error-text: #f7768e;
+  --dot-done: #9ece6a;
+  --dot-active: #7aa2f7;
+  --dot-pending: rgba(169, 177, 214, 0.22);
+  --underline-curiosity: rgba(122, 162, 247, 0.55);
+
+  /* Syntax */
+  --syn-keyword: #bb9af7;
+  --syn-type: #2ac3de;
+  --syn-func: #7aa2f7;
+  --syn-string: #9ece6a;
+  --syn-number: #ff9e64;
+  --syn-comment: #565f89;
+  --syn-operator: #89ddff;
+  --syn-punct: #a9b1d6;
+  --syn-ident: #c0caf5;
+}
+
+[data-theme='catppuccin'] {
+  --bg: #1e1e2e;
+  --surface: #25263a;
+  --surface-elevated: #313244;
+  --border: rgba(205, 214, 244, 0.12);
+  --text: #cdd6f4;
+  --text-muted: #9399b2;
+  --text-dim: #6c7086;
+  --ghost: #4c5064;
+  --accent: #cba6f7;
+  --accent-soft: rgba(203, 166, 247, 0.14);
+  --caret: #f5c2e7;
+  --error-bg: rgba(243, 139, 168, 0.24);
+  --error-text: #f38ba8;
+  --dot-done: #a6e3a1;
+  --dot-active: #cba6f7;
+  --dot-pending: rgba(205, 214, 244, 0.22);
+  --underline-curiosity: rgba(137, 180, 250, 0.55);
+
+  /* Syntax */
+  --syn-keyword: #cba6f7;
+  --syn-type: #f9e2af;
+  --syn-func: #89b4fa;
+  --syn-string: #a6e3a1;
+  --syn-number: #fab387;
+  --syn-comment: #6c7086;
+  --syn-operator: #89dceb;
+  --syn-punct: #bac2de;
+  --syn-ident: #cdd6f4;
+}
+
+[data-theme='gruvbox'] {
+  --bg: #1d2021;
+  --surface: #282828;
+  --surface-elevated: #32302f;
+  --border: rgba(235, 219, 178, 0.12);
+  --text: #ebdbb2;
+  --text-muted: #a89984;
+  --text-dim: #7c6f64;
+  --ghost: #504945;
+  --accent: #fabd2f;
+  --accent-soft: rgba(250, 189, 47, 0.14);
+  --caret: #fe8019;
+  --error-bg: rgba(251, 73, 52, 0.26);
+  --error-text: #fb4934;
+  --dot-done: #b8bb26;
+  --dot-active: #fabd2f;
+  --dot-pending: rgba(235, 219, 178, 0.22);
+  --underline-curiosity: rgba(131, 165, 152, 0.6);
+
+  /* Syntax */
+  --syn-keyword: #fb4934;
+  --syn-type: #fabd2f;
+  --syn-func: #8ec07c;
+  --syn-string: #b8bb26;
+  --syn-number: #d3869b;
+  --syn-comment: #928374;
+  --syn-operator: #fe8019;
+  --syn-punct: #d5c4a1;
+  --syn-ident: #ebdbb2;
+}

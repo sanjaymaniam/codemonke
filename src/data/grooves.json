@@ -1,0 +1,1471 @@
+[
+  {
+    "id": "basics",
+    "title": "Core Rhythm",
+    "subtitle": "Variables, loops, and control flow foundations",
+    "snippets": [
+      {
+        "id": "gbe-hello-world-1",
+        "grooveId": "basics",
+        "sourceSlug": "hello-world",
+        "label": "Hello World",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"hello world\")\n}",
+        "fadeTargets": [],
+        "curiosityNotes": []
+      },
+      {
+        "id": "gbe-values-1",
+        "grooveId": "basics",
+        "sourceSlug": "values",
+        "label": "Values",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tfmt.Println(\"go\" + \"lang\")\n\n\tfmt.Println(\"1+1 =\", 1+1)\n\tfmt.Println(\"7.0/3.0 =\", 7.0/3.0)\n\n\tfmt.Println(true && false)\n\tfmt.Println(true || false)\n\tfmt.Println(!true)\n}",
+        "fadeTargets": [],
+        "curiosityNotes": [
+          {
+            "id": "gbe-values-1-n1",
+            "match": "fmt.Println(\"go\" + \"lang\")",
+            "title": "Strings Which Can",
+            "explanation": "Strings, which can be added together with +."
+          },
+          {
+            "id": "gbe-values-1-n2",
+            "match": "fmt.Println(\"1+1 =\", 1+1)",
+            "title": "Integers And Floats",
+            "explanation": "Integers and floats."
+          }
+        ]
+      },
+      {
+        "id": "gbe-variables-1",
+        "grooveId": "basics",
+        "sourceSlug": "variables",
+        "label": "Variables",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tvar a = \"initial\"\n\tfmt.Println(a)\n\n\tvar b, c int = 1, 2\n\tfmt.Println(b, c)\n\n\tvar d = true\n\tfmt.Println(d)\n\n\tvar e int\n\tfmt.Println(e)\n\n\tf := \"apple\"\n\tfmt.Println(f)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-variables-1-n1",
+            "match": "var a = \"initial\"",
+            "title": "Var Declares 1",
+            "explanation": "var declares 1 or more variables."
+          },
+          {
+            "id": "gbe-variables-1-n2",
+            "match": "var b, c int = 1, 2",
+            "title": "You Can Declare",
+            "explanation": "You can declare multiple variables at once."
+          }
+        ]
+      },
+      {
+        "id": "gbe-constants-1",
+        "grooveId": "basics",
+        "sourceSlug": "constants",
+        "label": "Constants",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nconst s string = \"constant\"\n\nfunc main() {\n\tfmt.Println(s)\n\n\tconst n = 500000000\n\n\tconst d = 3e20 / n\n\tfmt.Println(d)\n\n\tfmt.Println(int64(d))\n\n\tfmt.Println(math.Sin(n))\n}",
+        "fadeTargets": [],
+        "curiosityNotes": [
+          {
+            "id": "gbe-constants-1-n1",
+            "match": "const s string = \"constant\"",
+            "title": "Const Declares A",
+            "explanation": "const declares a constant value."
+          },
+          {
+            "id": "gbe-constants-1-n2",
+            "match": "const n = 500000000",
+            "title": "A Const Statement",
+            "explanation": "A const statement can also appear inside a function body."
+          }
+        ]
+      },
+      {
+        "id": "gbe-for-1",
+        "grooveId": "basics",
+        "sourceSlug": "for",
+        "label": "For",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\ti := 1\n\tfor i <= 3 {\n\t\tfmt.Println(i)\n\t\ti = i + 1\n\t}\n\n\tfor j := 0; j < 3; j++ {\n\t\tfmt.Println(j)\n\t}\n\n\tfor i := range 3 {\n\t\tfmt.Println(\"range\", i)\n\t}\n\n\tfor {\n\t\tfmt.Println(\"loop\")\n\t\tbreak\n\t}\n\n\tfor n := range 6 {\n\t\tif n%2 == 0 {\n\t\t\tcontinue\n\t\t}\n\t\tfmt.Println(n)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-for-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "The most basic type, with a single condition.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-for-1-n2",
+            "match": "for i := range 3",
+            "title": "Range Iteration",
+            "explanation": "Another way of accomplishing the basic \"do this N times\" iteration is range over an integer.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-if-else-1",
+        "grooveId": "basics",
+        "sourceSlug": "if-else",
+        "label": "If & Else",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tif 7%2 == 0 {\n\t\tfmt.Println(\"7 is even\")\n\t} else {\n\t\tfmt.Println(\"7 is odd\")\n\t}\n\n\tif 8%4 == 0 {\n\t\tfmt.Println(\"8 is divisible by 4\")\n\t}\n\n\tif 8%2 == 0 || 7%2 == 0 {\n\t\tfmt.Println(\"either 8 or 7 are even\")\n\t}\n\n\tif num := 9; num < 0 {\n\t\tfmt.Println(num, \"is negative\")\n\t} else if num < 10 {\n\t\tfmt.Println(num, \"has 1 digit\")\n\t} else {\n\t\tfmt.Println(num, \"has multiple digits\")\n\t}\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-if-else-1-n1",
+            "match": "if 7%2 == 0 {",
+            "title": "Heres A Basic",
+            "explanation": "Here's a basic example."
+          },
+          {
+            "id": "gbe-if-else-1-n2",
+            "match": "if 8%4 == 0 {",
+            "title": "You Can Have",
+            "explanation": "You can have an if statement without an else."
+          }
+        ]
+      },
+      {
+        "id": "gbe-switch-1",
+        "grooveId": "basics",
+        "sourceSlug": "switch",
+        "label": "Switch",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\ti := 2\n\tfmt.Print(\"Write \", i, \" as \")\n\tswitch i {\n\tcase 1:\n\t\tfmt.Println(\"one\")\n\tcase 2:\n\t\tfmt.Println(\"two\")\n\tcase 3:\n\t\tfmt.Println(\"three\")\n\t}\n\n\tswitch time.Now().Weekday() {\n\tcase time.Saturday, time.Sunday:\n\t\tfmt.Println(\"It's the weekend\")\n\tdefault:\n\t\tfmt.Println(\"It's a weekday\")\n\t}\n\n\tt := time.Now()\n\tswitch {\n\tcase t.Hour() < 12:\n\t\tfmt.Println(\"It's before noon\")\n\tdefault:\n\t\tfmt.Println(\"It's after noon\")\n\t}\n\n\twhatAmI := func(i any) {\n\t\tswitch t := i.(type) {\n\t\tcase bool:\n\t\t\tfmt.Println(\"I'm a bool\")\n\t\tcase int:\n\t\t\tfmt.Println(\"I'm an int\")\n\t\tdefault:\n\t\t\tfmt.Printf(\"Don't know type %T\\n\", t)\n\t\t}\n\t}\n\twhatAmI(true)\n\twhatAmI(1)\n\twhatAmI(\"hey\")\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-switch-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "Here's a basic switch.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-switch-1-n2",
+            "match": "switch time.Now().Weekday() {",
+            "title": "You Can Use",
+            "explanation": "You can use commas to separate multiple expressions in the same case statement. We use the optional default case in this example as well."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "collections",
+    "title": "Slices & Maps",
+    "subtitle": "Arrays, dynamic slices, maps, and range loops",
+    "snippets": [
+      {
+        "id": "gbe-arrays-1",
+        "grooveId": "collections",
+        "sourceSlug": "arrays",
+        "label": "Arrays",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tvar a [5]int\n\tfmt.Println(\"emp:\", a)\n\n\ta[4] = 100\n\tfmt.Println(\"set:\", a)\n\tfmt.Println(\"get:\", a[4])\n\n\tfmt.Println(\"len:\", len(a))\n\n\tb := [5]int{1, 2, 3, 4, 5}\n\tfmt.Println(\"dcl:\", b)\n\n\tb = [...]int{1, 2, 3, 4, 5}\n\tfmt.Println(\"dcl:\", b)\n\n\tb = [...]int{100, 3: 400, 500}\n\tfmt.Println(\"idx:\", b)\n\n\tvar twoD [2][3]int\n\tfor i := range 2 {\n\t\tfor j := range 3 {\n\t\t\ttwoD[i][j] = i + j\n\t\t}\n\t}\n\tfmt.Println(\"2d: \", twoD)\n\n\ttwoD = [2][3]int{\n\t\t{1, 2, 3},\n\t\t{1, 2, 3},\n\t}\n\tfmt.Println(\"2d: \", twoD)\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-arrays-1-n1",
+            "match": "var a [5]int",
+            "title": "Here We Create",
+            "explanation": "Here we create an array a that will hold exactly 5 ints. The type of elements and length are both part of the array's type."
+          },
+          {
+            "id": "gbe-arrays-1-n2",
+            "match": "a[4] = 100",
+            "title": "We Can Set",
+            "explanation": "We can set a value at an index using the array[index] = value syntax, and get a value with array[index]."
+          }
+        ]
+      },
+      {
+        "id": "gbe-slices-1",
+        "grooveId": "collections",
+        "sourceSlug": "slices",
+        "label": "Slices",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"slices\"\n)\n\nfunc main() {\n\n\tvar s []string\n\tfmt.Println(\"uninit:\", s, s == nil, len(s) == 0)\n\n\ts = make([]string, 3)\n\tfmt.Println(\"emp:\", s, \"len:\", len(s), \"cap:\", cap(s))\n\n\ts[0] = \"a\"\n\ts[1] = \"b\"\n\ts[2] = \"c\"\n\tfmt.Println(\"set:\", s)\n\tfmt.Println(\"get:\", s[2])\n\n\tfmt.Println(\"len:\", len(s))\n\n\ts = append(s, \"d\")\n\ts = append(s, \"e\", \"f\")\n\tfmt.Println(\"apd:\", s)\n\n\tc := make([]string, len(s))\n\tcopy(c, s)\n\tfmt.Println(\"cpy:\", c)\n\n\tl := s[2:5]\n\tfmt.Println(\"sl1:\", l)\n\n\tl = s[:5]\n\tfmt.Println(\"sl2:\", l)\n\n\tl = s[2:]\n\tfmt.Println(\"sl3:\", l)\n\n\tt := []string{\"g\", \"h\", \"i\"}\n\tfmt.Println(\"dcl:\", t)\n\n\tt2 := []string{\"g\", \"h\", \"i\"}\n\tif slices.Equal(t, t2) {\n\t\tfmt.Println(\"t == t2\")\n\t}\n\n\ttwoD := make([][]int, 3)\n\tfor i := range 3 {\n\t\tinnerLen := i + 1\n\t\ttwoD[i] = make([]int, innerLen)\n\t\tfor j := range innerLen {\n\t\t\ttwoD[i][j] = i + j\n\t\t}\n\t}\n\tfmt.Println(\"2d: \", twoD)\n}",
+        "fadeTargets": [
+          ":=",
+          "make([]",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-slices-1-n1",
+            "match": "var s []string",
+            "title": "Unlike Arrays Slices",
+            "explanation": "Unlike arrays, slices are typed only by the elements they contain (not the number of elements). An uninitialized slice equals to nil and has length 0."
+          },
+          {
+            "id": "gbe-slices-1-n2",
+            "match": "make([]string, 3)",
+            "title": "Slice Allocation",
+            "explanation": "To create a slice with non-zero length, use the builtin make. Here we make a slice of strings of length 3 (initially zero-valued)."
+          }
+        ]
+      },
+      {
+        "id": "gbe-maps-1",
+        "grooveId": "collections",
+        "sourceSlug": "maps",
+        "label": "Maps",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"maps\"\n)\n\nfunc main() {\n\n\tm := make(map[string]int)\n\n\tm[\"k1\"] = 7\n\tm[\"k2\"] = 13\n\n\tfmt.Println(\"map:\", m)\n\n\tv1 := m[\"k1\"]\n\tfmt.Println(\"v1:\", v1)\n\n\tv3 := m[\"k3\"]\n\tfmt.Println(\"v3:\", v3)\n\n\tfmt.Println(\"len:\", len(m))\n\n\tdelete(m, \"k2\")\n\tfmt.Println(\"map:\", m)\n\n\tclear(m)\n\tfmt.Println(\"map:\", m)\n\n\t_, prs := m[\"k2\"]\n\tfmt.Println(\"prs:\", prs)\n\n\tn := map[string]int{\"foo\": 1, \"bar\": 2}\n\tfmt.Println(\"map:\", n)\n\n\tn2 := map[string]int{\"foo\": 1, \"bar\": 2}\n\tif maps.Equal(n, n2) {\n\t\tfmt.Println(\"n == n2\")\n\t}\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-maps-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "To create an empty map, use the builtin make: make(map[key-type]val-type).",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-maps-1-n2",
+            "match": "m[\"k1\"] = 7",
+            "title": "Set Keyvalue Pairs",
+            "explanation": "Set key/value pairs using typical name[key] = val syntax."
+          }
+        ]
+      },
+      {
+        "id": "gbe-range-over-built-in-types-1",
+        "grooveId": "collections",
+        "sourceSlug": "range-over-built-in-types",
+        "label": "Range Over Built In Types",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tnums := []int{2, 3, 4}\n\tsum := 0\n\tfor _, num := range nums {\n\t\tsum += num\n\t}\n\tfmt.Println(\"sum:\", sum)\n\n\tfor i, num := range nums {\n\t\tif num == 3 {\n\t\t\tfmt.Println(\"index:\", i)\n\t\t}\n\t}\n\n\tkvs := map[string]string{\"a\": \"apple\", \"b\": \"banana\"}\n\tfor k, v := range kvs {\n\t\tfmt.Printf(\"%s -> %s\\n\", k, v)\n\t}\n\n\tfor k := range kvs {\n\t\tfmt.Println(\"key:\", k)\n\t}\n\n\tfor i, c := range \"go\" {\n\t\tfmt.Println(i, c)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-range-over-built-in-types-1-n1",
+            "match": "for _, num := range nums",
+            "title": "Range Iteration",
+            "explanation": "Here we use range to sum the numbers in a slice. Arrays work like this too.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-range-over-built-in-types-1-n2",
+            "match": "for i, num := range nums",
+            "title": "Range Iteration",
+            "explanation": "range on arrays and slices provides both the index and value for each entry. Above we didn't need the index, so we ignored it with the blank identifier _.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "functions",
+    "title": "Functions & Pointers",
+    "subtitle": "Multiple returns, variadics, closures, and pointers",
+    "snippets": [
+      {
+        "id": "gbe-functions-1",
+        "grooveId": "functions",
+        "sourceSlug": "functions",
+        "label": "Functions",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc plus(a int, b int) int {\n\n\treturn a + b\n}\n\nfunc plusPlus(a, b, c int) int {\n\treturn a + b + c\n}\n\nfunc main() {\n\n\tres := plus(1, 2)\n\tfmt.Println(\"1+2 =\", res)\n\n\tres = plusPlus(1, 2, 3)\n\tfmt.Println(\"1+2+3 =\", res)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-functions-1-n1",
+            "match": "func plus(a int, b int) int {",
+            "title": "Heres A Function",
+            "explanation": "Here's a function that takes two ints and returns their sum as an int."
+          },
+          {
+            "id": "gbe-functions-1-n2",
+            "match": "return a + b",
+            "title": "E It Wont",
+            "explanation": "e. it won't automatically return the value of the last expression."
+          }
+        ]
+      },
+      {
+        "id": "gbe-multiple-return-values-1",
+        "grooveId": "functions",
+        "sourceSlug": "multiple-return-values",
+        "label": "Multiple Return Values",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc vals() (int, int) {\n\treturn 3, 7\n}\n\nfunc main() {\n\n\ta, b := vals()\n\tfmt.Println(a)\n\tfmt.Println(b)\n\n\t_, c := vals()\n\tfmt.Println(c)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-multiple-return-values-1-n1",
+            "match": "func vals() (int, int) {",
+            "title": "The Int Int",
+            "explanation": "The (int, int) in this function signature shows that the function returns 2 ints."
+          },
+          {
+            "id": "gbe-multiple-return-values-1-n2",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "Here we use the 2 different return values from the call with multiple assignment.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-variadic-functions-1",
+        "grooveId": "functions",
+        "sourceSlug": "variadic-functions",
+        "label": "Variadic Functions",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc sum(nums ...int) {\n\tfmt.Print(nums, \" \")\n\ttotal := 0\n\tfor _, num := range nums {\n\t\ttotal += num\n\t}\n\tfmt.Println(total)\n}\n\nfunc main() {\n\n\tsum(1, 2)\n\tsum(1, 2, 3)\n\n\tnums := []int{1, 2, 3, 4}\n\tsum(nums...)\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-variadic-functions-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "Here's a function that will take an arbitrary number of ints as arguments.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-variadic-functions-1-n2",
+            "match": "for _, num := range nums",
+            "title": "Range Iteration",
+            "explanation": "Within the function, the type of nums is equivalent to []int. We can call len(nums), iterate over it with range, etc.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-closures-1",
+        "grooveId": "functions",
+        "sourceSlug": "closures",
+        "label": "Closures",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc intSeq() func() int {\n\ti := 0\n\treturn func() int {\n\t\ti++\n\t\treturn i\n\t}\n}\n\nfunc main() {\n\n\tnextInt := intSeq()\n\n\tfmt.Println(nextInt())\n\tfmt.Println(nextInt())\n\tfmt.Println(nextInt())\n\n\tnewInts := intSeq()\n\tfmt.Println(newInts())\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-closures-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "This function intSeq returns another function, which we define anonymously in the body of intSeq. The returned function closes over the variable i to form a closure.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-closures-1-n2",
+            "match": "fmt.Println(nextInt())",
+            "title": "See The Effect",
+            "explanation": "See the effect of the closure by calling nextInt a few times."
+          }
+        ]
+      },
+      {
+        "id": "gbe-recursion-1",
+        "grooveId": "functions",
+        "sourceSlug": "recursion",
+        "label": "Recursion",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc fact(n int) int {\n\tif n == 0 {\n\t\treturn 1\n\t}\n\treturn n * fact(n-1)\n}\n\nfunc main() {\n\tfmt.Println(fact(7))\n\n\tvar fib func(n int) int\n\n\tfib = func(n int) int {\n\t\tif n < 2 {\n\t\t\treturn n\n\t\t}\n\n\t\treturn fib(n-1) + fib(n-2)\n\t}\n\n\tfmt.Println(fib(7))\n}",
+        "fadeTargets": [],
+        "curiosityNotes": [
+          {
+            "id": "gbe-recursion-1-n1",
+            "match": "func fact(n int) int {",
+            "title": "This Fact Function",
+            "explanation": "This fact function calls itself until it reaches the base case of fact(0)."
+          },
+          {
+            "id": "gbe-recursion-1-n2",
+            "match": "var fib func(n int) int",
+            "title": "Anonymous Functions Can",
+            "explanation": "Anonymous functions can also be recursive, but this requires explicitly declaring a variable with var to store the function before it's defined."
+          }
+        ]
+      },
+      {
+        "id": "gbe-pointers-1",
+        "grooveId": "functions",
+        "sourceSlug": "pointers",
+        "label": "Pointers",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc zeroval(ival int) {\n\tival = 0\n}\n\nfunc zeroptr(iptr *int) {\n\t*iptr = 0\n}\n\nfunc main() {\n\ti := 1\n\tfmt.Println(\"initial:\", i)\n\n\tzeroval(i)\n\tfmt.Println(\"zeroval:\", i)\n\n\tzeroptr(&i)\n\tfmt.Println(\"zeroptr:\", i)\n\n\tfmt.Println(\"pointer:\", &i)\n\n\tp := new(42)\n\tfmt.Println(\"value at *p:\", *p)\n\tzeroptr(p)\n\tfmt.Println(\"value at *p:\", *p)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-pointers-1-n1",
+            "match": "func zeroval(ival int) {",
+            "title": "Well Show How",
+            "explanation": "We'll show how pointers work in contrast to values with 2 functions: zeroval and zeroptr. zeroval has an int parameter, so arguments will be passed to it by value."
+          },
+          {
+            "id": "gbe-pointers-1-n2",
+            "match": "func zeroptr(iptr *int) {",
+            "title": "Zeroptr In Contrast",
+            "explanation": "zeroptr in contrast has an *int parameter, meaning that it takes an int pointer. The *iptr code in the function body then dereferences the pointer from its memory address to the current value at that address."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "types",
+    "title": "Structs & Interfaces",
+    "subtitle": "Runes, structs, methods, interfaces, embedding, and generics",
+    "snippets": [
+      {
+        "id": "gbe-strings-and-runes-1",
+        "grooveId": "types",
+        "sourceSlug": "strings-and-runes",
+        "label": "Strings And Runes",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc main() {\n\n\tconst s = \"สวัสดี\"\n\n\tfmt.Println(\"Len:\", len(s))\n\n\tfor i := 0; i < len(s); i++ {\n\t\tfmt.Printf(\"%x \", s[i])\n\t}\n\tfmt.Println()\n\n\tfmt.Println(\"Rune count:\", utf8.RuneCountInString(s))\n\n\tfor idx, runeValue := range s {\n\t\tfmt.Printf(\"%#U starts at %d\\n\", runeValue, idx)\n\t}\n\n\tfmt.Println(\"\\nUsing DecodeRuneInString\")\n\tfor i, w := 0, 0; i < len(s); i += w {\n\t\truneValue, width := utf8.DecodeRuneInString(s[i:])\n\t\tfmt.Printf(\"%#U starts at %d\\n\", runeValue, i)\n\t\tw = width\n\n\t\texamineRune(runeValue)\n\t}\n}\n\nfunc examineRune(r rune) {\n\n\tif r == 't' {\n\t\tfmt.Println(\"found tee\")\n\t} else if r == 'ส' {\n\t\tfmt.Println(\"found so sua\")\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-strings-and-runes-1-n1",
+            "match": "const s = \"สวัสดี\"",
+            "title": "S Is A",
+            "explanation": "s is a string assigned a literal value representing the word \"hello\" in the Thai language. Go string literals are UTF-8 encoded text."
+          },
+          {
+            "id": "gbe-strings-and-runes-1-n2",
+            "match": "fmt.Println(\"Len:\", len(s))",
+            "title": "Since Strings Are",
+            "explanation": "Since strings are equivalent to []byte, this will produce the length of the raw bytes stored within."
+          }
+        ]
+      },
+      {
+        "id": "gbe-structs-1",
+        "grooveId": "types",
+        "sourceSlug": "structs",
+        "label": "Structs",
+        "code": "package main\n\nimport \"fmt\"\n\ntype person struct {\n\tname string\n\tage  int\n}\n\nfunc newPerson(name string) *person {\n\tp := person{name: name}\n\tp.age = 42\n\treturn &p\n}\n\nfunc main() {\n\n\tfmt.Println(person{\"Bob\", 20})\n\n\tfmt.Println(person{name: \"Alice\", age: 30})\n\n\tfmt.Println(person{name: \"Fred\"})\n\n\tfmt.Println(&person{name: \"Ann\", age: 40})\n\n\tfmt.Println(newPerson(\"Jon\"))\n\n\ts := person{name: \"Sean\", age: 50}\n\tfmt.Println(s.name)\n\n\ts.age = 51\n\tfmt.Println(s)\n\n\tsp := &s\n\tsp.age = 52\n\tfmt.Println(sp.age)\n\n\tdog := struct {\n\t\tname   string\n\t\tisGood bool\n\t}{\n\t\t\"Rex\",\n\t\ttrue,\n\t}\n\tfmt.Println(dog)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-structs-1-n1",
+            "match": "type person struct",
+            "title": "Struct Type",
+            "explanation": "This person struct type has name and age fields."
+          },
+          {
+            "id": "gbe-structs-1-n2",
+            "match": "func newPerson(name string) *person {",
+            "title": "NewPerson Constructs A",
+            "explanation": "newPerson constructs a new person struct with the given name."
+          }
+        ]
+      },
+      {
+        "id": "gbe-methods-1",
+        "grooveId": "types",
+        "sourceSlug": "methods",
+        "label": "Methods",
+        "code": "package main\n\nimport \"fmt\"\n\ntype rect struct {\n\twidth, height int\n}\n\nfunc (r *rect) area() int {\n\treturn r.width * r.height\n}\n\nfunc (r rect) perim() int {\n\treturn 2*r.width + 2*r.height\n}\n\nfunc main() {\n\tr := rect{width: 10, height: 5}\n\n\tfmt.Println(\"area: \", r.area())\n\tfmt.Println(\"perim:\", r.perim())\n\n\trp := &r\n\tfmt.Println(\"area: \", rp.area())\n\tfmt.Println(\"perim:\", rp.perim())\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-methods-1-n1",
+            "match": "func (r *rect) area",
+            "title": "Method Receiver",
+            "explanation": "This area method has a receiver type of *rect."
+          },
+          {
+            "id": "gbe-methods-1-n2",
+            "match": "func (r rect) perim",
+            "title": "Method Receiver",
+            "explanation": "Methods can be defined for either pointer or value receiver types. Here's an example of a value receiver."
+          }
+        ]
+      },
+      {
+        "id": "gbe-interfaces-1",
+        "grooveId": "types",
+        "sourceSlug": "interfaces",
+        "label": "Interfaces",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\ntype geometry interface {\n\tarea() float64\n\tperim() float64\n}\n\ntype rect struct {\n\twidth, height float64\n}\ntype circle struct {\n\tradius float64\n}\n\nfunc (r rect) area() float64 {\n\treturn r.width * r.height\n}\nfunc (r rect) perim() float64 {\n\treturn 2*r.width + 2*r.height\n}\n\nfunc (c circle) area() float64 {\n\treturn math.Pi * c.radius * c.radius\n}\nfunc (c circle) perim() float64 {\n\treturn 2 * math.Pi * c.radius\n}\n\nfunc measure(g geometry) {\n\tfmt.Println(g)\n\tfmt.Println(g.area())\n\tfmt.Println(g.perim())\n}\n\nfunc detectCircle(g geometry) {\n\tif c, ok := g.(circle); ok {\n\t\tfmt.Println(\"circle with radius\", c.radius)\n\t}\n}\n\nfunc main() {\n\tr := rect{width: 3, height: 4}\n\tc := circle{radius: 5}\n\n\tmeasure(r)\n\tmeasure(c)\n\n\tdetectCircle(r)\n\tdetectCircle(c)\n}",
+        "fadeTargets": [
+          ":=",
+          ", ok :="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-interfaces-1-n1",
+            "match": "type geometry interface",
+            "title": "Interface Definition",
+            "explanation": "Here's a basic interface for geometric shapes."
+          },
+          {
+            "id": "gbe-interfaces-1-n2",
+            "match": "type rect struct",
+            "title": "Struct Type",
+            "explanation": "For our example we'll implement this interface on rect and circle types."
+          }
+        ]
+      },
+      {
+        "id": "gbe-enums-1",
+        "grooveId": "types",
+        "sourceSlug": "enums",
+        "label": "Enums",
+        "code": "package main\n\nimport \"fmt\"\n\ntype ServerState int\n\nconst (\n\tStateIdle ServerState = iota\n\tStateConnected\n\tStateError\n\tStateRetrying\n)\n\nvar stateName = map[ServerState]string{\n\tStateIdle:      \"idle\",\n\tStateConnected: \"connected\",\n\tStateError:     \"error\",\n\tStateRetrying:  \"retrying\",\n}\n\nfunc (ss ServerState) String() string {\n\treturn stateName[ss]\n}\n\nfunc main() {\n\tns := transition(StateIdle)\n\tfmt.Println(ns)\n\n\tns2 := transition(ns)\n\tfmt.Println(ns2)\n}\n\nfunc transition(s ServerState) ServerState {\n\tswitch s {\n\tcase StateIdle:\n\t\treturn StateConnected\n\tcase StateConnected, StateRetrying:\n\t\treturn StateIdle\n\tcase StateError:\n\t\treturn StateError\n\tdefault:\n\t\tpanic(fmt.Errorf(\"unknown state: %s\", s))\n\t}\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-enums-1-n1",
+            "match": "type ServerState int",
+            "title": "Our Enum Type",
+            "explanation": "Our enum type ServerState has an underlying int type."
+          },
+          {
+            "id": "gbe-enums-1-n2",
+            "match": "const (",
+            "title": "The Possible Values",
+            "explanation": "The possible values for ServerState are defined as constants. The special keyword iota generates successive constant values automatically; in this case 0, 1, 2 and so on."
+          }
+        ]
+      },
+      {
+        "id": "gbe-struct-embedding-1",
+        "grooveId": "types",
+        "sourceSlug": "struct-embedding",
+        "label": "Struct Embedding",
+        "code": "package main\n\nimport \"fmt\"\n\ntype base struct {\n\tnum int\n}\n\nfunc (b base) describe() string {\n\treturn fmt.Sprintf(\"base with num=%v\", b.num)\n}\n\ntype container struct {\n\tbase\n\tstr string\n}\n\nfunc main() {\n\n\tco := container{\n\t\tbase: base{\n\t\t\tnum: 1,\n\t\t},\n\t\tstr: \"some name\",\n\t}\n\n\tfmt.Printf(\"co={num: %v, str: %v}\\n\", co.num, co.str)\n\n\tfmt.Println(\"also num:\", co.base.num)\n\n\tfmt.Println(\"describe:\", co.describe())\n\n\ttype describer interface {\n\t\tdescribe() string\n\t}\n\n\tvar d describer = co\n\tfmt.Println(\"describer:\", d.describe())\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-struct-embedding-1-n1",
+            "match": "type container struct",
+            "title": "Struct Type",
+            "explanation": "A container embeds a base. An embedding looks like a field without a name."
+          },
+          {
+            "id": "gbe-struct-embedding-1-n2",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "When creating structs with literals, we have to initialize the embedding explicitly; here the embedded type serves as the field name.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-generics-1",
+        "grooveId": "types",
+        "sourceSlug": "generics",
+        "label": "Generics",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc SlicesIndex[S ~[]E, E comparable](s S, v E) int {\n\tfor i := range s {\n\t\tif v == s[i] {\n\t\t\treturn i\n\t\t}\n\t}\n\treturn -1\n}\n\ntype List[T any] struct {\n\thead, tail *element[T]\n}\n\ntype element[T any] struct {\n\tnext *element[T]\n\tval  T\n}\n\nfunc (lst *List[T]) Push(v T) {\n\tif lst.tail == nil {\n\t\tlst.head = &element[T]{val: v}\n\t\tlst.tail = lst.head\n\t} else {\n\t\tlst.tail.next = &element[T]{val: v}\n\t\tlst.tail = lst.tail.next\n\t}\n}\n\nfunc (lst *List[T]) AllElements() []T {\n\tvar elems []T\n\tfor e := lst.head; e != nil; e = e.next {\n\t\telems = append(elems, e.val)\n\t}\n\treturn elems\n}\n\nfunc main() {\n\tvar s = []string{\"foo\", \"bar\", \"zoo\"}\n\n\tfmt.Println(\"index of zoo:\", SlicesIndex(s, \"zoo\"))\n\n\t_ = SlicesIndex[[]string, string](s, \"zoo\")\n\n\tlst := List[int]{}\n\tlst.Push(10)\n\tlst.Push(13)\n\tlst.Push(23)\n\tfmt.Println(\"list:\", lst.AllElements())\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-generics-1-n1",
+            "match": "for i := range s",
+            "title": "Range Iteration",
+            "explanation": "As an example of a generic function, SlicesIndex takes a slice of any comparable type and an element of that type and returns the index of the first occurrence of v in s, or -1 if not present. = operators.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-generics-1-n2",
+            "match": "type List[T any] struct {",
+            "title": "As An Example",
+            "explanation": "As an example of a generic type, List is a singly-linked list with values of any type."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "errors",
+    "title": "Errors & Defer",
+    "subtitle": "Explicit error values, panics, defer, and recovery",
+    "snippets": [
+      {
+        "id": "gbe-errors-1",
+        "grooveId": "errors",
+        "sourceSlug": "errors",
+        "label": "Errors",
+        "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\nfunc f(arg int) (int, error) {\n\tif arg == 42 {\n\t\treturn -1, errors.New(\"can't work with 42\")\n\t}\n\n\treturn arg + 3, nil\n}\n\nvar ErrOutOfTea = errors.New(\"no more tea available\")\nvar ErrPower = errors.New(\"can't boil water\")\n\nfunc makeTea(arg int) error {\n\tif arg == 2 {\n\t\treturn ErrOutOfTea\n\t} else if arg == 4 {\n\n\t\treturn fmt.Errorf(\"making tea: %w\", ErrPower)\n\t}\n\treturn nil\n}\n\nfunc main() {\n\tfor _, i := range []int{7, 42} {\n\n\t\tif r, e := f(i); e != nil {\n\t\t\tfmt.Println(\"f failed:\", e)\n\t\t} else {\n\t\t\tfmt.Println(\"f worked:\", r)\n\t\t}\n\t}\n\n\tfor i := range 5 {\n\t\tif err := makeTea(i); err != nil {\n\n\t\t\tif errors.Is(err, ErrOutOfTea) {\n\t\t\t\tfmt.Println(\"We should buy new tea!\")\n\t\t\t} else if errors.Is(err, ErrPower) {\n\t\t\t\tfmt.Println(\"Now it is dark.\")\n\t\t\t} else {\n\t\t\t\tfmt.Printf(\"unknown error: %s\\n\", err)\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\n\t\tfmt.Println(\"Tea is ready!\")\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "range",
+          "%w"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-errors-1-n1",
+            "match": "func f(arg int) (int, error) {",
+            "title": "By Convention Errors",
+            "explanation": "By convention, errors are the last return value and have type error, a built-in interface."
+          },
+          {
+            "id": "gbe-errors-1-n2",
+            "match": "return -1, errors.New(\"can't work wi",
+            "title": "New Constructs A",
+            "explanation": "New constructs a basic error value with the given error message."
+          }
+        ]
+      },
+      {
+        "id": "gbe-custom-errors-1",
+        "grooveId": "errors",
+        "sourceSlug": "custom-errors",
+        "label": "Custom Errors",
+        "code": "package main\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n)\n\ntype argError struct {\n\targ     int\n\tmessage string\n}\n\nfunc (e *argError) Error() string {\n\treturn fmt.Sprintf(\"%d - %s\", e.arg, e.message)\n}\n\nfunc f(arg int) (int, error) {\n\tif arg == 42 {\n\n\t\treturn -1, &argError{arg, \"can't work with it\"}\n\t}\n\treturn arg + 3, nil\n}\n\nfunc main() {\n\n\t_, err := f(42)\n\tif ae, ok := errors.AsType[*argError](err); ok {\n\t\tfmt.Println(ae.arg)\n\t\tfmt.Println(ae.message)\n\t} else {\n\t\tfmt.Println(\"err doesn't match argError\")\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          ", ok :="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-custom-errors-1-n1",
+            "match": "type argError struct",
+            "title": "Struct Type",
+            "explanation": "A custom error type usually has the suffix \"Error\"."
+          },
+          {
+            "id": "gbe-custom-errors-1-n2",
+            "match": "func (e *argError) Error",
+            "title": "Method Receiver",
+            "explanation": "Adding this Error method makes argError implement the error interface."
+          }
+        ]
+      },
+      {
+        "id": "gbe-panic-1",
+        "grooveId": "errors",
+        "sourceSlug": "panic",
+        "label": "Panic",
+        "code": "package main\n\nimport (\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\n\tpanic(\"a problem\")\n\n\tpath := filepath.Join(os.TempDir(), \"file\")\n\t_, err := os.Create(path)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "if err != nil"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-panic-1-n1",
+            "match": "panic(\"a problem\")",
+            "title": "Well Use Panic",
+            "explanation": "We'll use panic throughout this site to check for unexpected errors. This is the only program on the site designed to panic."
+          },
+          {
+            "id": "gbe-panic-1-n2",
+            "match": "if err != nil",
+            "title": "Error Check",
+            "explanation": "A common use of panic is to abort if a function returns an error value that we don't know how to (or want to) handle. Here's an example of panicking if we get an unexpected error when creating a new file.",
+            "contrast": "Go returns errors as ordinary values instead of throwing hidden exceptions up the call stack."
+          }
+        ]
+      },
+      {
+        "id": "gbe-defer-1",
+        "grooveId": "errors",
+        "sourceSlug": "defer",
+        "label": "Defer",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc main() {\n\n\tpath := filepath.Join(os.TempDir(), \"defer.txt\")\n\tf := createFile(path)\n\tdefer closeFile(f)\n\twriteFile(f)\n}\n\nfunc createFile(p string) *os.File {\n\tfmt.Println(\"creating\")\n\tf, err := os.Create(p)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\treturn f\n}\n\nfunc writeFile(f *os.File) {\n\tfmt.Println(\"writing\")\n\tfmt.Fprintln(f, \"data\")\n}\n\nfunc closeFile(f *os.File) {\n\tfmt.Println(\"closing\")\n\terr := f.Close()\n\tif err != nil {\n\t\tpanic(err)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "if err != nil",
+          "defer"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-defer-1-n1",
+            "match": "func main() {",
+            "title": "Suppose We Wanted",
+            "explanation": "Suppose we wanted to create a file, write to it, and then close when we're done. Here's how we could do that with defer."
+          },
+          {
+            "id": "gbe-defer-1-n2",
+            "match": "defer closeFile(f)",
+            "title": "Deferred Cleanup",
+            "explanation": "Immediately after getting a file object with createFile, we defer the closing of that file with closeFile. This will be executed at the end of the enclosing function (main), after writeFile has finished.",
+            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+          }
+        ]
+      },
+      {
+        "id": "gbe-recover-1",
+        "grooveId": "errors",
+        "sourceSlug": "recover",
+        "label": "Recover",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc mayPanic() {\n\tpanic(\"a problem\")\n}\n\nfunc main() {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\tfmt.Println(\"Recovered. Error:\\n\", r)\n\t\t}\n\t}()\n\n\tmayPanic()\n\n\tfmt.Println(\"After mayPanic()\")\n}",
+        "fadeTargets": [
+          ":=",
+          "defer"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-recover-1-n1",
+            "match": "func mayPanic() {",
+            "title": "This Function Panics",
+            "explanation": "This function panics."
+          },
+          {
+            "id": "gbe-recover-1-n2",
+            "match": "defer func()",
+            "title": "Deferred Cleanup",
+            "explanation": "recover must be called within a deferred function. When the enclosing function panics, the defer will activate and a recover call within it will catch the panic.",
+            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "concurrency",
+    "title": "Goroutines & Channels",
+    "subtitle": "Lightweight concurrency and message passing",
+    "snippets": [
+      {
+        "id": "gbe-goroutines-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "goroutines",
+        "label": "Goroutines",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc f(from string) {\n\tfor i := range 3 {\n\t\tfmt.Println(from, \":\", i)\n\t}\n}\n\nfunc main() {\n\n\tf(\"direct\")\n\n\tgo f(\"goroutine\")\n\n\tgo func(msg string) {\n\t\tfmt.Println(msg)\n\t}(\"going\")\n\n\ttime.Sleep(time.Second)\n\tfmt.Println(\"done\")\n}",
+        "fadeTargets": [
+          ":=",
+          "go f",
+          "go func",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-goroutines-1-n1",
+            "match": "f(\"direct\")",
+            "title": "Suppose We Have",
+            "explanation": "Suppose we have a function call f(s). Here's how we'd call that in the usual way, running it synchronously."
+          },
+          {
+            "id": "gbe-goroutines-1-n2",
+            "match": "go f(\"goroutine\")",
+            "title": "Goroutine Launch",
+            "explanation": "To invoke this function in a goroutine, use go f(s). This new goroutine will execute concurrently with the calling one.",
+            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+          }
+        ]
+      },
+      {
+        "id": "gbe-channels-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "channels",
+        "label": "Channels",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tmessages := make(chan string)\n\n\tgo func() { messages <- \"ping\" }()\n\n\tmsg := <-messages\n\tfmt.Println(msg)\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-channels-1-n1",
+            "match": "make(chan string)",
+            "title": "Channel Creation",
+            "explanation": "Create a new channel with make(chan val-type). Channels are typed by the values they convey.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-channels-1-n2",
+            "match": "go func()",
+            "title": "Goroutine Launch",
+            "explanation": "Send a value into a channel using the channel <- syntax. Here we send \"ping\" to the messages channel we made above, from a new goroutine.",
+            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+          }
+        ]
+      },
+      {
+        "id": "gbe-channel-buffering-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "channel-buffering",
+        "label": "Channel Buffering",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tmessages := make(chan string, 2)\n\n\tmessages <- \"buffered\"\n\tmessages <- \"channel\"\n\n\tfmt.Println(<-messages)\n\tfmt.Println(<-messages)\n}",
+        "fadeTargets": [
+          ":=",
+          "<-",
+          "make(chan"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-channel-buffering-1-n1",
+            "match": "make(chan string, 2)",
+            "title": "Buffered Channel",
+            "explanation": "Here we make a channel of strings buffering up to 2 values.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-channel-buffering-1-n2",
+            "match": "messages <- \"buffered\"",
+            "title": "Channel Operation",
+            "explanation": "Because this channel is buffered, we can send these values into the channel without a corresponding concurrent receive."
+          }
+        ]
+      },
+      {
+        "id": "gbe-channel-synchronization-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "channel-synchronization",
+        "label": "Channel Synchronization",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc worker(done chan bool) {\n\tfmt.Print(\"working...\")\n\ttime.Sleep(time.Second)\n\tfmt.Println(\"done\")\n\n\tdone <- true\n}\n\nfunc main() {\n\n\tdone := make(chan bool, 1)\n\tgo worker(done)\n\n\t<-done\n}",
+        "fadeTargets": [
+          ":=",
+          "go worker",
+          "<-",
+          "make(chan"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-channel-synchronization-1-n1",
+            "match": "func worker(done chan bool) {",
+            "title": "This Is The",
+            "explanation": "This is the function we'll run in a goroutine. The done channel will be used to notify another goroutine that this function's work is done."
+          },
+          {
+            "id": "gbe-channel-synchronization-1-n2",
+            "match": "done <- true",
+            "title": "Channel Operation",
+            "explanation": "Send a value to notify that we're done."
+          }
+        ]
+      },
+      {
+        "id": "gbe-channel-directions-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "channel-directions",
+        "label": "Channel Directions",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc ping(pings chan<- string, msg string) {\n\tpings <- msg\n}\n\nfunc pong(pings <-chan string, pongs chan<- string) {\n\tmsg := <-pings\n\tpongs <- msg\n}\n\nfunc main() {\n\tpings := make(chan string, 1)\n\tpongs := make(chan string, 1)\n\tping(pings, \"passed message\")\n\tpong(pings, pongs)\n\tfmt.Println(<-pongs)\n}",
+        "fadeTargets": [
+          ":=",
+          "<-",
+          "make(chan"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-channel-directions-1-n1",
+            "match": "chan<- string, msg string) {",
+            "title": "Channel Operation",
+            "explanation": "This ping function only accepts a channel for sending values. It would be a compile-time error to try to receive on this channel."
+          },
+          {
+            "id": "gbe-channel-directions-1-n2",
+            "match": "<-chan",
+            "title": "Channel Operation",
+            "explanation": "The pong function accepts one channel for receives (pings) and a second for sends (pongs)."
+          }
+        ]
+      },
+      {
+        "id": "gbe-select-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "select",
+        "label": "Select",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\tc1 := make(chan string)\n\tc2 := make(chan string)\n\n\tgo func() {\n\t\ttime.Sleep(1 * time.Second)\n\t\tc1 <- \"one\"\n\t}()\n\tgo func() {\n\t\ttime.Sleep(2 * time.Second)\n\t\tc2 <- \"two\"\n\t}()\n\n\tfor range 2 {\n\t\tselect {\n\t\tcase msg1 := <-c1:\n\t\t\tfmt.Println(\"received\", msg1)\n\t\tcase msg2 := <-c2:\n\t\t\tfmt.Println(\"received\", msg2)\n\t\t}\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          "range",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-select-1-n1",
+            "match": "make(chan string)",
+            "title": "Channel Creation",
+            "explanation": "For our example we'll select across two channels.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-select-1-n2",
+            "match": "go func()",
+            "title": "Goroutine Launch",
+            "explanation": "g. blocking RPC operations executing in concurrent goroutines.",
+            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+          }
+        ]
+      },
+      {
+        "id": "gbe-timeouts-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "timeouts",
+        "label": "Timeouts",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\tc1 := make(chan string, 1)\n\tgo func() {\n\t\ttime.Sleep(2 * time.Second)\n\t\tc1 <- \"result 1\"\n\t}()\n\n\tselect {\n\tcase res := <-c1:\n\t\tfmt.Println(res)\n\tcase <-time.After(1 * time.Second):\n\t\tfmt.Println(\"timeout 1\")\n\t}\n\n\tc2 := make(chan string, 1)\n\tgo func() {\n\t\ttime.Sleep(2 * time.Second)\n\t\tc2 <- \"result 2\"\n\t}()\n\tselect {\n\tcase res := <-c2:\n\t\tfmt.Println(res)\n\tcase <-time.After(3 * time.Second):\n\t\tfmt.Println(\"timeout 2\")\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-timeouts-1-n1",
+            "match": "make(chan string, 1)",
+            "title": "Buffered Channel",
+            "explanation": "For our example, suppose we're executing an external call that returns its result on a channel c1 after 2s. Note that the channel is buffered, so the send in the goroutine is nonblocking.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-timeouts-1-n2",
+            "match": "select {",
+            "title": "Channel Select",
+            "explanation": "Here's the select implementing a timeout. After awaits a value to be sent after the timeout of 1s.",
+            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+          }
+        ]
+      },
+      {
+        "id": "gbe-non-blocking-channel-operations-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "non-blocking-channel-operations",
+        "label": "Non Blocking Channel Operations",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tmessages := make(chan string)\n\tsignals := make(chan bool)\n\n\tselect {\n\tcase msg := <-messages:\n\t\tfmt.Println(\"received message\", msg)\n\tdefault:\n\t\tfmt.Println(\"no message received\")\n\t}\n\n\tmsg := \"hi\"\n\tselect {\n\tcase messages <- msg:\n\t\tfmt.Println(\"sent message\", msg)\n\tdefault:\n\t\tfmt.Println(\"no message sent\")\n\t}\n\n\tselect {\n\tcase msg := <-messages:\n\t\tfmt.Println(\"received message\", msg)\n\tcase sig := <-signals:\n\t\tfmt.Println(\"received signal\", sig)\n\tdefault:\n\t\tfmt.Println(\"no activity\")\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "<-",
+          "make(chan",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-non-blocking-channel-operations-1-n1",
+            "match": "select {",
+            "title": "Channel Select",
+            "explanation": "Here's a non-blocking receive. If a value is available on messages then select will take the <-messages case with that value.",
+            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+          }
+        ]
+      },
+      {
+        "id": "gbe-closing-channels-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "closing-channels",
+        "label": "Closing Channels",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tjobs := make(chan int, 5)\n\tdone := make(chan bool)\n\n\tgo func() {\n\t\tfor {\n\t\t\tj, more := <-jobs\n\t\t\tif more {\n\t\t\t\tfmt.Println(\"received job\", j)\n\t\t\t} else {\n\t\t\t\tfmt.Println(\"received all jobs\")\n\t\t\t\tdone <- true\n\t\t\t\treturn\n\t\t\t}\n\t\t}\n\t}()\n\n\tfor j := 1; j <= 3; j++ {\n\t\tjobs <- j\n\t\tfmt.Println(\"sent job\", j)\n\t}\n\tclose(jobs)\n\tfmt.Println(\"sent all jobs\")\n\n\t<-done\n\n\t_, ok := <-jobs\n\tfmt.Println(\"received more jobs:\", ok)\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          ", ok :="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-closing-channels-1-n1",
+            "match": "make(chan int, 5)",
+            "title": "Buffered Channel",
+            "explanation": "In this example we'll use a jobs channel to communicate work to be done from the main() goroutine to a worker goroutine. When we have no more jobs for the worker we'll close the jobs channel.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-closing-channels-1-n2",
+            "match": "go func()",
+            "title": "Goroutine Launch",
+            "explanation": "Here's the worker goroutine. It repeatedly receives from jobs with j, more := <-jobs.",
+            "contrast": "Unlike OS threads in Java or async/await coloring in JS, goroutines are multiplexed cheaply by the runtime."
+          }
+        ]
+      },
+      {
+        "id": "gbe-range-over-channels-1",
+        "grooveId": "concurrency",
+        "sourceSlug": "range-over-channels",
+        "label": "Range Over Channels",
+        "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\n\tqueue := make(chan string, 2)\n\tqueue <- \"one\"\n\tqueue <- \"two\"\n\tclose(queue)\n\n\tfor elem := range queue {\n\t\tfmt.Println(elem)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "<-",
+          "make(chan",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-range-over-channels-1-n1",
+            "match": "make(chan string, 2)",
+            "title": "Buffered Channel",
+            "explanation": "We'll iterate over 2 values in the queue channel.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-range-over-channels-1-n2",
+            "match": "for elem := range queue",
+            "title": "Range Iteration",
+            "explanation": "This range iterates over each element as it's received from queue. Because we closed the channel above, the iteration terminates after receiving the 2 elements.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "workers",
+    "title": "Workers & Sync",
+    "subtitle": "Timers, worker pools, waitgroups, mutexes, and atomics",
+    "snippets": [
+      {
+        "id": "gbe-timers-1",
+        "grooveId": "workers",
+        "sourceSlug": "timers",
+        "label": "Timers",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\ttimer1 := time.NewTimer(2 * time.Second)\n\n\t<-timer1.C\n\tfmt.Println(\"Timer 1 fired\")\n\n\ttimer2 := time.NewTimer(time.Second)\n\tgo func() {\n\t\t<-timer2.C\n\t\tfmt.Println(\"Timer 2 fired\")\n\t}()\n\tstop2 := timer2.Stop()\n\tif stop2 {\n\t\tfmt.Println(\"Timer 2 stopped\")\n\t}\n\n\ttime.Sleep(2 * time.Second)\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-timers-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "Timers represent a single event in the future. You tell the timer how long you want to wait, and it provides a channel that will be notified at that time.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-timers-1-n2",
+            "match": "<-timer1",
+            "title": "Channel Operation",
+            "explanation": "C blocks on the timer's channel C until it sends a value indicating that the timer fired."
+          }
+        ]
+      },
+      {
+        "id": "gbe-tickers-1",
+        "grooveId": "workers",
+        "sourceSlug": "tickers",
+        "label": "Tickers",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\tticker := time.NewTicker(500 * time.Millisecond)\n\tdone := make(chan bool)\n\n\tgo func() {\n\t\tfor {\n\t\t\tselect {\n\t\t\tcase <-done:\n\t\t\t\treturn\n\t\t\tcase t := <-ticker.C:\n\t\t\t\tfmt.Println(\"Tick at\", t)\n\t\t\t}\n\t\t}\n\t}()\n\n\ttime.Sleep(1600 * time.Millisecond)\n\tticker.Stop()\n\tdone <- true\n\tfmt.Println(\"Ticker stopped\")\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-tickers-1-n1",
+            "match": "make(chan bool)",
+            "title": "Channel Creation",
+            "explanation": "Tickers use a similar mechanism to timers: a channel that is sent values. Here we'll use the select builtin on the channel to await the values as they arrive every 500ms.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-tickers-1-n2",
+            "match": "done <- true",
+            "title": "Channel Operation",
+            "explanation": "Tickers can be stopped like timers. Once a ticker is stopped it won't receive any more values on its channel."
+          }
+        ]
+      },
+      {
+        "id": "gbe-worker-pools-1",
+        "grooveId": "workers",
+        "sourceSlug": "worker-pools",
+        "label": "Worker Pools",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc worker(id int, jobs <-chan int, results chan<- int) {\n\tfor j := range jobs {\n\t\tfmt.Println(\"worker\", id, \"started  job\", j)\n\t\ttime.Sleep(time.Second)\n\t\tfmt.Println(\"worker\", id, \"finished job\", j)\n\t\tresults <- j * 2\n\t}\n}\n\nfunc main() {\n\n\tconst numJobs = 5\n\tjobs := make(chan int, numJobs)\n\tresults := make(chan int, numJobs)\n\n\tfor w := 1; w <= 3; w++ {\n\t\tgo worker(w, jobs, results)\n\t}\n\n\tfor j := 1; j <= numJobs; j++ {\n\t\tjobs <- j\n\t}\n\tclose(jobs)\n\n\tfor a := 1; a <= numJobs; a++ {\n\t\t<-results\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "go worker",
+          "<-",
+          "make(chan",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-worker-pools-1-n1",
+            "match": "jobs <-chan int, results chan<- int) {",
+            "title": "Channel Operation",
+            "explanation": "Here's the worker, of which we'll run several concurrent instances. These workers will receive work on the jobs channel and send the corresponding results on results."
+          },
+          {
+            "id": "gbe-worker-pools-1-n2",
+            "match": "make(chan int, numJobs)",
+            "title": "Buffered Channel",
+            "explanation": "In order to use our pool of workers we need to send them work and collect their results. We make 2 channels for this.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          }
+        ]
+      },
+      {
+        "id": "gbe-waitgroups-1",
+        "grooveId": "workers",
+        "sourceSlug": "waitgroups",
+        "label": "WaitGroups",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"time\"\n)\n\nfunc worker(id int) {\n\tfmt.Printf(\"Worker %d starting\\n\", id)\n\n\ttime.Sleep(time.Second)\n\tfmt.Printf(\"Worker %d done\\n\", id)\n}\n\nfunc main() {\n\n\tvar wg sync.WaitGroup\n\n\tfor i := 1; i <= 5; i++ {\n\t\twg.Go(func() {\n\t\t\tworker(i)\n\t\t})\n\t}\n\n\twg.Wait()\n\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-waitgroups-1-n1",
+            "match": "func worker(id int) {",
+            "title": "This Is The",
+            "explanation": "This is the function we'll run in every goroutine."
+          },
+          {
+            "id": "gbe-waitgroups-1-n2",
+            "match": "time.Sleep(time.Second)",
+            "title": "Sleep To Simulate",
+            "explanation": "Sleep to simulate an expensive task."
+          }
+        ]
+      },
+      {
+        "id": "gbe-rate-limiting-1",
+        "grooveId": "workers",
+        "sourceSlug": "rate-limiting",
+        "label": "Rate Limiting",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\n\trequests := make(chan int, 5)\n\tfor i := 1; i <= 5; i++ {\n\t\trequests <- i\n\t}\n\tclose(requests)\n\n\tlimiter := time.Tick(200 * time.Millisecond)\n\n\tfor req := range requests {\n\t\t<-limiter\n\t\tfmt.Println(\"request\", req, time.Now())\n\t}\n\n\tburstyLimiter := make(chan time.Time, 3)\n\n\tfor range 3 {\n\t\tburstyLimiter <- time.Now()\n\t}\n\n\tgo func() {\n\t\tfor t := range time.Tick(200 * time.Millisecond) {\n\t\t\tburstyLimiter <- t\n\t\t}\n\t}()\n\n\tburstyRequests := make(chan int, 5)\n\tfor i := 1; i <= 5; i++ {\n\t\tburstyRequests <- i\n\t}\n\tclose(burstyRequests)\n\tfor req := range burstyRequests {\n\t\t<-burstyLimiter\n\t\tfmt.Println(\"request\", req, time.Now())\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-rate-limiting-1-n1",
+            "match": "make(chan int, 5)",
+            "title": "Buffered Channel",
+            "explanation": "First we'll look at basic rate limiting. Suppose we want to limit our handling of incoming requests.",
+            "contrast": "Unlike JS Promises or Python asyncio queues, buffered channels bound capacity explicitly in the type."
+          },
+          {
+            "id": "gbe-rate-limiting-1-n2",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "This limiter channel will receive a value every 200 milliseconds. This is the regulator in our rate limiting scheme.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-atomic-counters-1",
+        "grooveId": "workers",
+        "sourceSlug": "atomic-counters",
+        "label": "Atomic Counters",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n\t\"sync/atomic\"\n)\n\nfunc main() {\n\n\tvar ops atomic.Uint64\n\n\tvar wg sync.WaitGroup\n\n\tfor range 50 {\n\t\twg.Go(func() {\n\t\t\tfor range 1000 {\n\t\t\t\tops.Add(1)\n\t\t\t}\n\t\t})\n\t}\n\n\twg.Wait()\n\n\tfmt.Println(\"ops:\", ops.Load())\n}",
+        "fadeTargets": [
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-atomic-counters-1-n1",
+            "match": "var ops atomic.Uint64",
+            "title": "Well Use An",
+            "explanation": "We'll use an atomic integer type to represent our (always-positive) counter."
+          },
+          {
+            "id": "gbe-atomic-counters-1-n2",
+            "match": "var wg sync.WaitGroup",
+            "title": "A WaitGroup Will",
+            "explanation": "A WaitGroup will help us wait for all goroutines to finish their work."
+          }
+        ]
+      },
+      {
+        "id": "gbe-mutexes-1",
+        "grooveId": "workers",
+        "sourceSlug": "mutexes",
+        "label": "Mutexes",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"sync\"\n)\n\ntype Container struct {\n\tmu       sync.Mutex\n\tcounters map[string]int\n}\n\nfunc (c *Container) inc(name string) {\n\tc.mu.Lock()\n\tdefer c.mu.Unlock()\n\tc.counters[name]++\n}\n\nfunc main() {\n\tc := Container{\n\t\tcounters: map[string]int{\"a\": 0, \"b\": 0},\n\t}\n\n\tvar wg sync.WaitGroup\n\n\tdoIncrement := func(name string, n int) {\n\t\tfor range n {\n\t\t\tc.inc(name)\n\t\t}\n\t}\n\n\twg.Go(func() {\n\t\tdoIncrement(\"a\", 10000)\n\t})\n\n\twg.Go(func() {\n\t\tdoIncrement(\"a\", 10000)\n\t})\n\n\twg.Go(func() {\n\t\tdoIncrement(\"b\", 10000)\n\t})\n\n\twg.Wait()\n\tfmt.Println(c.counters)\n}",
+        "fadeTargets": [
+          ":=",
+          "defer",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-mutexes-1-n1",
+            "match": "type Container struct",
+            "title": "Struct Type",
+            "explanation": "Container holds a map of counters; since we want to update it concurrently from multiple goroutines, we add a Mutex to synchronize access."
+          },
+          {
+            "id": "gbe-mutexes-1-n2",
+            "match": "defer c.mu.Unlock()",
+            "title": "Deferred Cleanup",
+            "explanation": "Lock the mutex before accessing counters; unlock it at the end of the function using a defer statement.",
+            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+          }
+        ]
+      },
+      {
+        "id": "gbe-stateful-goroutines-1",
+        "grooveId": "workers",
+        "sourceSlug": "stateful-goroutines",
+        "label": "Stateful Goroutines",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math/rand\"\n\t\"sync/atomic\"\n\t\"time\"\n)\n\ntype readOp struct {\n\tkey  int\n\tresp chan int\n}\ntype writeOp struct {\n\tkey  int\n\tval  int\n\tresp chan bool\n}\n\nfunc main() {\n\n\tvar readOps atomic.Uint64\n\tvar writeOps atomic.Uint64\n\n\treads := make(chan readOp)\n\twrites := make(chan writeOp)\n\n\tgo func() {\n\t\tvar state = make(map[int]int)\n\t\tfor {\n\t\t\tselect {\n\t\t\tcase read := <-reads:\n\t\t\t\tread.resp <- state[read.key]\n\t\t\tcase write := <-writes:\n\t\t\t\tstate[write.key] = write.val\n\t\t\t\twrite.resp <- true\n\t\t\t}\n\t\t}\n\t}()\n\n\tfor range 100 {\n\t\tgo func() {\n\t\t\tfor {\n\t\t\t\tread := readOp{\n\t\t\t\t\tkey:  rand.Intn(5),\n\t\t\t\t\tresp: make(chan int)}\n\t\t\t\treads <- read\n\t\t\t\t<-read.resp\n\t\t\t\treadOps.Add(1)\n\t\t\t\ttime.Sleep(time.Millisecond)\n\t\t\t}\n\t\t}()\n\t}\n\n\tfor range 10 {\n\t\tgo func() {\n\t\t\tfor {\n\t\t\t\twrite := writeOp{\n\t\t\t\t\tkey:  rand.Intn(5),\n\t\t\t\t\tval:  rand.Intn(100),\n\t\t\t\t\tresp: make(chan bool)}\n\t\t\t\twrites <- write\n\t\t\t\t<-write.resp\n\t\t\t\twriteOps.Add(1)\n\t\t\t\ttime.Sleep(time.Millisecond)\n\t\t\t}\n\t\t}()\n\t}\n\n\ttime.Sleep(time.Second)\n\n\tfmt.Println(\"readOps:\", readOps.Load())\n\tfmt.Println(\"writeOps:\", writeOps.Load())\n}",
+        "fadeTargets": [
+          ":=",
+          "go func",
+          "<-",
+          "make(chan",
+          "range",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-stateful-goroutines-1-n1",
+            "match": "type readOp struct",
+            "title": "Struct Type",
+            "explanation": "In this example our state will be owned by a single goroutine. This will guarantee that the data is never corrupted with concurrent access."
+          },
+          {
+            "id": "gbe-stateful-goroutines-1-n2",
+            "match": "var readOps atomic.Uint64",
+            "title": "As Before Well",
+            "explanation": "As before we'll count how many operations we perform."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "stdlib",
+    "title": "Stdlib & I/O",
+    "subtitle": "JSON, time, files, HTTP, context, and testing",
+    "snippets": [
+      {
+        "id": "gbe-json-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "json",
+        "label": "JSON",
+        "code": "package main\n\nimport (\n\t\"bytes\"\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"strings\"\n)\n\ntype response1 struct {\n\tPage   int\n\tFruits []string\n}\n\ntype response2 struct {\n\tPage   int      `json:\"page\"`\n\tFruits []string `json:\"fruits\"`\n}\n\nfunc main() {\n\n\tbolB, _ := json.Marshal(true)\n\tfmt.Println(string(bolB))\n\n\tintB, _ := json.Marshal(1)\n\tfmt.Println(string(intB))\n\n\tfltB, _ := json.Marshal(2.34)\n\tfmt.Println(string(fltB))\n\n\tstrB, _ := json.Marshal(\"gopher\")\n\tfmt.Println(string(strB))\n\n\tslcD := []string{\"apple\", \"peach\", \"pear\"}\n\tslcB, _ := json.Marshal(slcD)\n\tfmt.Println(string(slcB))\n\n\tmapD := map[string]int{\"apple\": 5, \"lettuce\": 7}\n\tmapB, _ := json.Marshal(mapD)\n\tfmt.Println(string(mapB))\n\n\tres1D := &response1{\n\t\tPage:   1,\n\t\tFruits: []string{\"apple\", \"peach\", \"pear\"}}\n\tres1B, _ := json.Marshal(res1D)\n\tfmt.Println(string(res1B))\n\n\tres2D := &response2{\n\t\tPage:   1,\n\t\tFruits: []string{\"apple\", \"peach\", \"pear\"}}\n\tres2B, _ := json.Marshal(res2D)\n\tfmt.Println(string(res2B))\n\n\tbyt := []byte(`{\"num\":6.13,\"strs\":[\"a\",\"b\"]}`)\n\n\tvar dat map[string]any\n\n\tif err := json.Unmarshal(byt, &dat); err != nil {\n\t\tpanic(err)\n\t}\n\tfmt.Println(dat)\n\n\tnum := dat[\"num\"].(float64)\n\tfmt.Println(num)\n\n\tstrs := dat[\"strs\"].([]any)\n\tstr1 := strs[0].(string)\n\tfmt.Println(str1)\n\n\tstr := `{\"page\": 1, \"fruits\": [\"apple\", \"peach\"]}`\n\tres := response2{}\n\t_ = json.Unmarshal([]byte(str), &res)\n\tfmt.Println(res)\n\tfmt.Println(res.Fruits[0])\n\n\td := map[string]int{\"apple\": 5, \"lettuce\": 7}\n\tvar buf bytes.Buffer\n\t_ = json.NewEncoder(&buf).Encode(d)\n\tfmt.Println(buf.String())\n\n\tres1 := response2{}\n\t_ = json.NewDecoder(strings.NewReader(str)).Decode(&res1)\n\tfmt.Println(res1)\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-json-1-n1",
+            "match": "type response1 struct",
+            "title": "Struct Type",
+            "explanation": "We'll use these two structs to demonstrate encoding and decoding of custom types below."
+          },
+          {
+            "id": "gbe-json-1-n2",
+            "match": "type response2 struct",
+            "title": "Struct Type",
+            "explanation": "Only exported fields will be encoded/decoded in JSON. Fields must start with capital letters to be exported."
+          }
+        ]
+      },
+      {
+        "id": "gbe-time-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "time",
+        "label": "Time",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n)\n\nfunc main() {\n\tp := fmt.Println\n\n\tnow := time.Now()\n\tp(now)\n\n\tthen := time.Date(\n\t\t2009, 11, 17, 20, 34, 58, 651387237, time.UTC)\n\tp(then)\n\n\tp(then.Year())\n\tp(then.Month())\n\tp(then.Day())\n\tp(then.Hour())\n\tp(then.Minute())\n\tp(then.Second())\n\tp(then.Nanosecond())\n\tp(then.Location())\n\n\tp(then.Weekday())\n\n\tp(then.Before(now))\n\tp(then.After(now))\n\tp(then.Equal(now))\n\n\tdiff := now.Sub(then)\n\tp(diff)\n\n\tp(diff.Hours())\n\tp(diff.Minutes())\n\tp(diff.Seconds())\n\tp(diff.Nanoseconds())\n\n\tp(then.Add(diff))\n\tp(then.Add(-diff))\n}",
+        "fadeTargets": [
+          ":="
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-time-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "We'll start by getting the current time.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-time-1-n2",
+            "match": "p(then.Year())",
+            "title": "You Can Extract",
+            "explanation": "You can extract the various components of the time value as expected."
+          }
+        ]
+      },
+      {
+        "id": "gbe-reading-files-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "reading-files",
+        "label": "Reading Files",
+        "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc check(e error) {\n\tif e != nil {\n\t\tpanic(e)\n\t}\n}\n\nfunc main() {\n\n\tpath := filepath.Join(os.TempDir(), \"dat\")\n\tdat, err := os.ReadFile(path)\n\tcheck(err)\n\tfmt.Print(string(dat))\n\n\tf, err := os.Open(path)\n\tcheck(err)\n\n\tb1 := make([]byte, 5)\n\tn1, err := f.Read(b1)\n\tcheck(err)\n\tfmt.Printf(\"%d bytes: %s\\n\", n1, string(b1[:n1]))\n\n\to2, err := f.Seek(6, io.SeekStart)\n\tcheck(err)\n\tb2 := make([]byte, 2)\n\tn2, err := f.Read(b2)\n\tcheck(err)\n\tfmt.Printf(\"%d bytes @ %d: \", n2, o2)\n\tfmt.Printf(\"%v\\n\", string(b2[:n2]))\n\n\t_, err = f.Seek(2, io.SeekCurrent)\n\tcheck(err)\n\n\t_, err = f.Seek(-4, io.SeekEnd)\n\tcheck(err)\n\n\to3, err := f.Seek(6, io.SeekStart)\n\tcheck(err)\n\tb3 := make([]byte, 2)\n\tn3, err := io.ReadAtLeast(f, b3, 2)\n\tcheck(err)\n\tfmt.Printf(\"%d bytes @ %d: %s\\n\", n3, o3, string(b3))\n\n\t_, err = f.Seek(0, io.SeekStart)\n\tcheck(err)\n\n\tr4 := bufio.NewReader(f)\n\tb4, err := r4.Peek(5)\n\tcheck(err)\n\tfmt.Printf(\"5 bytes: %s\\n\", string(b4))\n\n\tf.Close()\n}",
+        "fadeTargets": [
+          ":=",
+          "make([]"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-reading-files-1-n1",
+            "match": "func check(e error) {",
+            "title": "Reading Files Requires",
+            "explanation": "Reading files requires checking most calls for errors. This helper will streamline our error checks below."
+          },
+          {
+            "id": "gbe-reading-files-1-n2",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "Perhaps the most basic file reading task is slurping a file's entire contents into memory.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      },
+      {
+        "id": "gbe-writing-files-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "writing-files",
+        "label": "Writing Files",
+        "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n)\n\nfunc check(e error) {\n\tif e != nil {\n\t\tpanic(e)\n\t}\n}\n\nfunc main() {\n\n\td1 := []byte(\"hello\\ngo\\n\")\n\tpath1 := filepath.Join(os.TempDir(), \"dat1\")\n\terr := os.WriteFile(path1, d1, 0644)\n\tcheck(err)\n\n\tpath2 := filepath.Join(os.TempDir(), \"dat2\")\n\tf, err := os.Create(path2)\n\tcheck(err)\n\n\tdefer f.Close()\n\n\td2 := []byte{115, 111, 109, 101, 10}\n\tn2, err := f.Write(d2)\n\tcheck(err)\n\tfmt.Printf(\"wrote %d bytes\\n\", n2)\n\n\tn3, err := f.WriteString(\"writes\\n\")\n\tcheck(err)\n\tfmt.Printf(\"wrote %d bytes\\n\", n3)\n\n\tf.Sync()\n\n\tw := bufio.NewWriter(f)\n\tn4, err := w.WriteString(\"buffered\\n\")\n\tcheck(err)\n\tfmt.Printf(\"wrote %d bytes\\n\", n4)\n\n\tw.Flush()\n\n}",
+        "fadeTargets": [
+          ":=",
+          "defer"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-writing-files-1-n1",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "To start, here's how to dump a string (or just bytes) into a file.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          },
+          {
+            "id": "gbe-writing-files-1-n2",
+            "match": "defer f.Close()",
+            "title": "Deferred Cleanup",
+            "explanation": "It's idiomatic to defer a Close immediately after opening a file.",
+            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+          }
+        ]
+      },
+      {
+        "id": "gbe-http-client-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "http-client",
+        "label": "HTTP Client",
+        "code": "package main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc main() {\n\n\tresp, err := http.Get(\"https://gobyexample.com\")\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\tdefer resp.Body.Close()\n\n\tfmt.Println(\"Response status:\", resp.Status)\n\n\tscanner := bufio.NewScanner(resp.Body)\n\tfor i := 0; scanner.Scan() && i < 5; i++ {\n\t\tfmt.Println(scanner.Text())\n\t}\n\n\tif err := scanner.Err(); err != nil {\n\t\tpanic(err)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "if err != nil",
+          "defer"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-http-client-1-n1",
+            "match": "if err != nil",
+            "title": "Error Check",
+            "explanation": "Issue an HTTP GET request to a server. DefaultClient object which has useful default settings.",
+            "contrast": "Go returns errors as ordinary values instead of throwing hidden exceptions up the call stack."
+          },
+          {
+            "id": "gbe-http-client-1-n2",
+            "match": "fmt.Println(\"Response status:\", resp",
+            "title": "Print The HTTP",
+            "explanation": "Print the HTTP response status."
+          }
+        ]
+      },
+      {
+        "id": "gbe-http-server-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "http-server",
+        "label": "HTTP Server",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n)\n\nfunc hello(w http.ResponseWriter, req *http.Request) {\n\n\tfmt.Fprintf(w, \"hello\\n\")\n}\n\nfunc headers(w http.ResponseWriter, req *http.Request) {\n\n\tfor name, headers := range req.Header {\n\t\tfor _, h := range headers {\n\t\t\tfmt.Fprintf(w, \"%v: %v\\n\", name, h)\n\t\t}\n\t}\n}\n\nfunc main() {\n\n\thttp.HandleFunc(\"/hello\", hello)\n\thttp.HandleFunc(\"/headers\", headers)\n\n\thttp.ListenAndServe(\":8090\", nil)\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-http-server-1-n1",
+            "match": "func hello(w http.ResponseWriter, re",
+            "title": "A Fundamental Concept",
+            "explanation": "A fundamental concept in net/http servers is *handlers*. Handler interface."
+          },
+          {
+            "id": "gbe-http-server-1-n2",
+            "match": "fmt.Fprintf(w, \"hello\\n\")",
+            "title": "Request As Arguments",
+            "explanation": "Request as arguments. The response writer is used to fill in the HTTP response."
+          }
+        ]
+      },
+      {
+        "id": "gbe-context-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "context",
+        "label": "Context",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n)\n\nfunc hello(w http.ResponseWriter, req *http.Request) {\n\n\tctx := req.Context()\n\tfmt.Println(\"server: hello handler started\")\n\tdefer fmt.Println(\"server: hello handler ended\")\n\n\tselect {\n\tcase <-time.After(10 * time.Second):\n\t\tfmt.Fprintf(w, \"hello\\n\")\n\tcase <-ctx.Done():\n\t\terr := ctx.Err()\n\t\tfmt.Println(\"server:\", err)\n\t\tinternalError := http.StatusInternalServerError\n\t\thttp.Error(w, err.Error(), internalError)\n\t}\n}\n\nfunc main() {\n\n\thttp.HandleFunc(\"/hello\", hello)\n\thttp.ListenAndServe(\":8090\", nil)\n}",
+        "fadeTargets": [
+          ":=",
+          "defer",
+          "<-",
+          "select {"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-context-1-n1",
+            "match": "defer",
+            "title": "Deferred Cleanup",
+            "explanation": "Context is created for each request by the net/http machinery, and is available with the Context() method.",
+            "contrast": "Replaces try/finally blocks in Java/JS or context managers in Python with function-scoped cleanup."
+          },
+          {
+            "id": "gbe-context-1-n2",
+            "match": "select {",
+            "title": "Channel Select",
+            "explanation": "Wait for a few seconds before sending a reply to the client. This could simulate some work the server is doing.",
+            "contrast": "Similar to a switch statement, but each case waits on a channel operation instead of a value."
+          }
+        ]
+      },
+      {
+        "id": "gbe-testing-and-benchmarking-1",
+        "grooveId": "stdlib",
+        "sourceSlug": "testing-and-benchmarking",
+        "label": "Testing And Benchmarking",
+        "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"testing\"\n)\n\nfunc IntMin(a, b int) int {\n\tif a < b {\n\t\treturn a\n\t}\n\treturn b\n}\n\nfunc TestIntMinBasic(t *testing.T) {\n\tans := IntMin(2, -2)\n\tif ans != -2 {\n\t\tt.Errorf(\"IntMin(2, -2) = %d; want -2\", ans)\n\t}\n}\n\nfunc TestIntMinTableDriven(t *testing.T) {\n\tvar tests = []struct {\n\t\ta, b int\n\t\twant int\n\t}{\n\t\t{0, 1, 0},\n\t\t{1, 0, 0},\n\t\t{2, -2, -2},\n\t\t{0, -1, -1},\n\t\t{-1, 0, -1},\n\t}\n\n\tfor _, tt := range tests {\n\t\ttestname := fmt.Sprintf(\"%d,%d\", tt.a, tt.b)\n\t\tt.Run(testname, func(t *testing.T) {\n\t\t\tans := IntMin(tt.a, tt.b)\n\t\t\tif ans != tt.want {\n\t\t\t\tt.Errorf(\"got %d, want %d\", ans, tt.want)\n\t\t\t}\n\t\t})\n\t}\n}\n\nfunc BenchmarkIntMin(b *testing.B) {\n\tfor b.Loop() {\n\t\tIntMin(1, 2)\n\t}\n}",
+        "fadeTargets": [
+          ":=",
+          "range"
+        ],
+        "curiosityNotes": [
+          {
+            "id": "gbe-testing-and-benchmarking-1-n1",
+            "match": "func IntMin(a, b int) int {",
+            "title": "Well Be Testing",
+            "explanation": "We'll be testing this simple implementation of an integer minimum. go."
+          },
+          {
+            "id": "gbe-testing-and-benchmarking-1-n2",
+            "match": ":=",
+            "title": "Short Declaration",
+            "explanation": "A test is created by writing a function with a name beginning with Test.",
+            "contrast": "Short variable declaration infers types like TypeScript `let`, but only works inside functions."
+          }
+        ]
+      }
+    ]
+  }
+]
