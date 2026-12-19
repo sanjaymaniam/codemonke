@@ -114,6 +114,14 @@ export function usePersistedState() {
     setState((prev) => ({ ...prev, onboardingCompleted: completed }));
   }, []);
 
+  const resetAllProgress = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      completedSnippetIds: [],
+      idiomExposure: {},
+    }));
+  }, []);
+
   return {
     state,
     updatePreferences,
@@ -121,5 +129,6 @@ export function usePersistedState() {
     markSnippetCompleted,
     setIdiomExposure,
     setOnboardingCompleted,
+    resetAllProgress,
   };
 }

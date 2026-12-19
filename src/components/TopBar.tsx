@@ -1,12 +1,51 @@
-import { useEffect, useRef } from 'react';
-import { ChevronDown, Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronDown, RotateCcw } from 'lucide-react';
 import type { Groove, GrooveId } from '../types';
+
+function BananaIcon({ ripe, started }: { ripe: boolean; started: boolean }) {
+  // Ripe = fully yellow banana; started = unripe green; untouched = muted dim green-gray
+  const bodyColor = ripe ? '#f7d046' : started ? '#739552' : '#58625c';
+  const shadeColor = ripe ? '#e0ad1f' : started ? '#58753d' : '#464f4a';
+  const tipColor = ripe ? '#5c3f14' : started ? '#40502f' : '#3a423e';
+
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={`shrink-0 transition-all duration-300 ${
+        ripe ? 'drop-shadow-[0_0_5px_rgba(247,208,70,0.45)]' : started ? 'opacity-90' : 'opacity-55'
+      }`}
+    >
+      {/* Banana body */}
+      <path
+        d="M6.2 19.2c4.4.9 9.5-.8 12.6-4.7 2.2-2.8 3-6.4 2.4-9.5-.1-.5-.7-.7-1.1-.4-.3.2-.4.5-.5.8-.6 2.8-1.9 5.5-4.1 7.6-2.4 2.3-5.6 3.5-8.9 3.6-.6 0-1.1.4-1.2 1-.1.8.2 1.5.8 1.6Z"
+        fill={bodyColor}
+      />
+      {/* Subtle inner curve shadow */}
+      <path
+        d="M6.2 19.2c4.4.9 9.5-.8 12.6-4.7 1.3-1.6 2.1-3.5 2.4-5.5-.8 2.4-2.1 4.6-4 6.4-2.6 2.5-6.1 3.7-9.8 3.6-.4 0-.8.1-1.2.2Z"
+        fill={shadeColor}
+      />
+      {/* Stem */}
+      <path
+        d="M20.3 5.2c.2-.9.1-1.7-.2-2.3-.2-.3-.6-.4-.9-.2-.2.2-.3.5-.2.8.2.5.2 1 .1 1.6l1.2.1Z"
+        fill={tipColor}
+      />
+      {/* Bottom tip */}
+      <circle cx="5.9" cy="18.3" r="0.9" fill={tipColor} />
+    </svg>
+  );
+}
 
 interface TopBarProps {
   grooves: Groove[];
   activeGroove: Groove;
   activeSnippetIndex: number;
   completedSnippetIds: Set<string>;
+  hasProgress: boolean;
   mode: 'practice' | 'test';
   ghostFadeEnabled: boolean;
   strictMode: boolean;
@@ -16,6 +55,7 @@ interface TopBarProps {
   onCloseGrooveMenu: () => void;
   onSelectGroove: (grooveId: GrooveId) => void;
   onSelectSnippet: (index: number) => void;
+  onResetProgress: () => void;
   onChangeMode: (mode: 'practice' | 'test') => void;
   onToggleGhostFade: () => void;
   onToggleStrictMode: () => void;
@@ -26,6 +66,7 @@ export function TopBar({
   activeGroove,
   activeSnippetIndex,
   completedSnippetIds,
+  hasProgress,
   mode,
   ghostFadeEnabled,
   strictMode,
@@ -35,14 +76,19 @@ export function TopBar({
   onCloseGrooveMenu,
   onSelectGroove,
   onSelectSnippet,
+  onResetProgress,
   onChangeMode,
   onToggleGhostFade,
   onToggleStrictMode,
 }: TopBarProps) {
   const menuRef = useRef<HTMLDivElement>(null);
+  const [confirmingReset, setConfirmingReset] = useState(false);
 
   useEffect(() => {
-    if (!isGrooveMenuOpen) return;
+    if (!isGrooveMenuOpen) {
+      setConfirmingReset(false);
+      return;
+    }
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         onCloseGrooveMenu();
@@ -95,7 +141,7 @@ export function TopBar({
           </button>
 
           {isGrooveMenuOpen && (
-            <div className="absolute left-0 top-[calc(100%+8px)] w-[300px] rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] shadow-2xl p-1.5 z-50 animate-popover">
+            <div className="absolute left-0 top-[calc(100%+8px)] w-[332px] rounded-xl bg-[var(--surface-elevated)] border border-[var(--border)] shadow-2xl p-1.5 z-50 animate-popover">
               <div className="px-2.5 py-1.5 text-[11px] uppercase tracking-wider text-[var(--text-dim)] font-medium">
                 🍌 Go by Example · Monke Packs
               </div>
@@ -105,6 +151,9 @@ export function TopBar({
                   const doneCount = groove.snippets.filter((s) =>
                     completedSnippetIds.has(s.id)
                   ).length;
+                  const isComplete =
+                    groove.snippets.length > 0 && doneCount === groove.snippets.length;
+                  const hasStarted = doneCount > 0;
                   return (
                     <button
                       key={groove.id}
@@ -113,27 +162,93 @@ export function TopBar({
                         onSelectGroove(groove.id);
                         onCloseGrooveMenu();
                       }}
-                      className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors flex items-start justify-between gap-2 ${
+                      className={`w-full text-left px-2.5 py-2 rounded-lg transition-colors flex items-start gap-2.5 ${
                         isActive
                           ? 'bg-[var(--accent-soft)] text-[var(--text)]'
                           : 'hover:bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--text)]'
                       }`}
                     >
-                      <div className="min-w-0">
+                      <span
+                        className="mt-0.5 shrink-0"
+                        title={
+                          isComplete
+                            ? 'Ripe banana — pack complete!'
+                            : hasStarted
+                              ? 'Still ripening — keep typing'
+                              : 'Unripe banana — not started'
+                        }
+                      >
+                        <BananaIcon ripe={isComplete} started={hasStarted} />
+                      </span>
+                      <div className="min-w-0 flex-1">
                         <div className="text-[13px] font-medium flex items-center gap-1.5">
-                          <span>{groove.title}</span>
-                          {isActive && <Check size={12} className="text-[var(--accent)]" />}
+                          <span className="truncate">{groove.title}</span>
+                          {isActive && (
+                            <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[var(--accent)]/15 text-[var(--accent)] px-1.5 py-0.5 font-mono text-[10px] leading-none font-normal">
+                              <span aria-hidden="true" className="text-[10px] leading-none">
+                                🐒
+                              </span>
+                              monke here
+                            </span>
+                          )}
                         </div>
                         <div className="text-[11px] text-[var(--text-dim)] truncate mt-0.5">
                           {groove.subtitle}
                         </div>
                       </div>
-                      <span className="font-mono text-[11px] text-[var(--text-dim)] shrink-0 mt-0.5">
+                      <span
+                        className={`font-mono text-[11px] shrink-0 mt-0.5 ${
+                          isComplete ? 'text-[#f7d046]' : 'text-[var(--text-dim)]'
+                        }`}
+                      >
                         {doneCount}/{groove.snippets.length}
                       </span>
                     </button>
                   );
                 })}
+              </div>
+
+              <div className="mt-1.5 pt-1.5 border-t border-[var(--border)] px-1">
+                {confirmingReset ? (
+                  <div className="flex items-center justify-between gap-2 px-1.5 py-1">
+                    <span className="text-[11px] font-mono text-[var(--error-text)]">
+                      Reset all progress?
+                    </span>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingReset(false)}
+                        className="px-2 py-1 rounded-md text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-colors"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onResetProgress();
+                          setConfirmingReset(false);
+                        }}
+                        className="px-2 py-1 rounded-md text-[11px] font-mono bg-[var(--error-bg)] text-[var(--error-text)] hover:opacity-90 transition-opacity"
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={!hasProgress}
+                    onClick={() => setConfirmingReset(true)}
+                    className={`w-full flex items-center justify-center gap-1.5 px-2 py-1.5 rounded-lg text-[11px] font-mono transition-colors ${
+                      hasProgress
+                        ? 'text-[var(--text-dim)] hover:text-[var(--error-text)] hover:bg-[var(--error-bg)]/60'
+                        : 'text-[var(--text-dim)]/40 cursor-not-allowed'
+                    }`}
+                  >
+                    <RotateCcw size={12} />
+                    <span>Reset all progress</span>
+                  </button>
+                )}
               </div>
             </div>
           )}

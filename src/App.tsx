@@ -22,6 +22,7 @@ function App() {
     markSnippetCompleted,
     setIdiomExposure,
     setOnboardingCompleted,
+    resetAllProgress,
   } = usePersistedState();
 
   const [activeGrooveId, setActiveGrooveId] = useState<GrooveId>(() => {
@@ -165,6 +166,18 @@ function App() {
     [activeCuriosityId, currentSnippet.curiosityNotes]
   );
 
+  const handleResetProgress = useCallback(() => {
+    resetAllProgress();
+    setActiveSnippetIndex(0);
+    setActiveCuriosityId(null);
+    setMode('practice');
+    resetSession();
+  }, [resetAllProgress, resetSession]);
+
+  const hasProgress =
+    state.completedSnippetIds.length > 0 ||
+    Object.keys(state.idiomExposure).length > 0;
+
   const isLastInGroove = activeSnippetIndex === activeGroove.snippets.length - 1;
 
   return (
@@ -179,6 +192,7 @@ function App() {
         activeGroove={activeGroove}
         activeSnippetIndex={activeSnippetIndex}
         completedSnippetIds={completedSet}
+        hasProgress={hasProgress}
         mode={mode}
         ghostFadeEnabled={state.preferences.ghostFadeEnabled}
         strictMode={state.preferences.strictMode}
@@ -188,6 +202,7 @@ function App() {
         onCloseGrooveMenu={() => setIsGrooveMenuOpen(false)}
         onSelectGroove={handleSelectGroove}
         onSelectSnippet={handleSelectSnippet}
+        onResetProgress={handleResetProgress}
         onChangeMode={setMode}
         onToggleGhostFade={() =>
           updatePreferences({ ghostFadeEnabled: !state.preferences.ghostFadeEnabled })
