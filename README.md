@@ -6,7 +6,7 @@
   </p>
 
   <p>
-    <a href="https://codemonke.sanjaymaniam.com"><img src="https://img.shields.io/badge/Live-codemonke.sanjaymaniam.com-7aa2f7" alt="Live App" /></a>
+    <a href="https://codemonke.pages.dev/"><img src="https://img.shields.io/badge/Live-codemonke.pages.dev-7aa2f7" alt="Live App" /></a>
     <img src="https://img.shields.io/badge/React%20%2B%20TypeScript-Vite%206-3178C6?logo=typescript&logoColor=white" alt="React + TypeScript" />
     <img src="https://img.shields.io/badge/Offline-Client--Side%20%7C%20Zero%20Telemetry-244225" alt="Client-Side, Zero Telemetry" />
     <a href="https://creativecommons.org/licenses/by/3.0/"><img src="https://img.shields.io/badge/Examples-CC%20BY%203.0-blue.svg" alt="Go by Example CC BY 3.0" /></a>
@@ -121,7 +121,7 @@ npm run ingest
 
 Every push to `main` automatically builds with Node 22 and deploys to Cloudflare Pages via GitHub Actions (`.github/workflows/deploy.yml`).
 
-- **Live:** https://codemonke.sanjaymaniam.com *(and https://codemonke.pages.dev)*
+- **Live:** https://codemonke.pages.dev/
 
 ## Credits
 
