@@ -24,12 +24,9 @@
 
 ## Why codemonke?
 
-AI autocomplete makes it easy to stop actually typing code. `codemonke` brings back the tactile muscle memory of real Go programs without accounts, backends, or clutter:
-
-- **Complete Runnable Programs:** All **55 drills across 8 packs** include `package main`, imports, helper types/functions, and `func main()`—hit **Copy** anytime to paste straight into the Go Playground.
-- **Paint-the-Code Flow:** Untyped ghost text lights up into full syntax-highlighted color (`Tokyo Night`, `Catppuccin`, `Gruvbox`) as you type.
-- **Active Recall Built In:** Switch to **Test mode** (`from memory`) to hide untyped code behind plain-English line comments and reveal graduated zero-penalty hints (`Hint word`, `Hint line`, `Peek`).
-- **100% Client-Side & Private:** Zero backend, zero accounts, zero telemetry—all progress persists in `localStorage`.
+<p align="center">
+  <img src="docs/screenshots/why-codemonke.jpg" width="600" alt="return to go monke — why codemonke" />
+</p>
 
 <table>
   <tr>
@@ -71,20 +68,12 @@ AI autocomplete makes it easy to stop actually typing code. `codemonke` brings b
   - **Local Persistence:** Progress, preferences, and idiom exposure auto-save in `localStorage` (`codemonke:v1`)
 
 <details>
-<summary>More screenshots (Catppuccin Theme &amp; Onboarding)</summary>
+<summary>More screenshots (Catppuccin Theme)</summary>
 <br />
-<table>
-  <tr>
-    <td align="center">
-      <img src="docs/screenshots/theme-catppuccin.png" width="400" alt="Catppuccin Theme" /><br />
-      <sub><b>Catppuccin Theme</b> — Alternate syntax palette</sub>
-    </td>
-    <td align="center">
-      <img src="docs/screenshots/onboarding.png" width="400" alt="Onboarding Story" /><br />
-      <sub><b>Onboarding</b> — First-run field manual &amp; walkthrough</sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/theme-catppuccin.png" width="520" alt="Catppuccin Theme" /><br />
+  <sub><b>Catppuccin Theme</b> — Alternate syntax palette</sub>
+</p>
 </details>
 
 ## Run Locally
