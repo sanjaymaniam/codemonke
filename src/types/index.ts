@@ -83,6 +83,7 @@ export interface PersistedState {
   /** Map of fadeKey -> exposure stats for Ghost-Fade persistence */
   idiomExposure: Record<string, IdiomExposure>;
   lastGrooveId: GrooveId;
+  onboardingCompleted: boolean;
 }
 
 export interface FadeRange {

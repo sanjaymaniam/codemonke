@@ -4,6 +4,7 @@ import { BottomBar } from './components/BottomBar';
 import { CodeCanvas } from './components/CodeCanvas';
 import { CompletionBanner } from './components/CompletionBanner';
 import { CuriosityPopover } from './components/CuriosityPopover';
+import { OnboardingTour } from './components/OnboardingTour';
 import { TopBar } from './components/TopBar';
 import { recordSnippetExposure } from './engine/ghostFade';
 import { usePersistedState } from './hooks/useLocalStorage';
@@ -20,6 +21,7 @@ function App() {
     setLastGrooveId,
     markSnippetCompleted,
     setIdiomExposure,
+    setOnboardingCompleted,
   } = usePersistedState();
 
   const [activeGrooveId, setActiveGrooveId] = useState<GrooveId>(() => {
@@ -44,6 +46,14 @@ function App() {
   const [isGrooveMenuOpen, setIsGrooveMenuOpen] = useState(false);
   const [activeCuriosityId, setActiveCuriosityId] = useState<string | null>(null);
   const [mode, setMode] = useState<'practice' | 'test'>('practice');
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState<boolean>(
+    () => !state.onboardingCompleted
+  );
+
+  const handleCloseOnboarding = useCallback(() => {
+    setIsOnboardingOpen(false);
+    setOnboardingCompleted(true);
+  }, [setOnboardingCompleted]);
 
   const completedSet = useMemo(
     () => new Set(state.completedSnippetIds),
@@ -139,7 +149,7 @@ function App() {
     ghostFadeEnabled: state.preferences.ghostFadeEnabled,
     strictMode: state.preferences.strictMode,
     idiomExposure: state.idiomExposure,
-    isOverlayOpen: isGrooveMenuOpen || activeCuriosityId !== null,
+    isOverlayOpen: isGrooveMenuOpen || activeCuriosityId !== null || isOnboardingOpen,
     onComplete: handleComplete,
     onNextSnippet: handleNextSnippet,
     onToggleCuriosity: handleToggleCuriosity,
@@ -254,6 +264,12 @@ function App() {
         onCycleTheme={handleCycleTheme}
         onRestart={resetSession}
         onCopy={handleCopyCode}
+        onOpenGuide={() => setIsOnboardingOpen(true)}
+      />
+
+      <OnboardingTour
+        isOpen={isOnboardingOpen}
+        onClose={handleCloseOnboarding}
       />
     </div>
   );

@@ -204,7 +204,7 @@ export function CodeCanvas({
   };
 
   return (
-    <div className="w-full max-w-[740px] mx-auto px-6">
+    <div className="w-full max-w-[740px] mx-auto px-6" data-tour="code-canvas">
       {/* Subtle 1-line dim label above snippet */}
       <div className="font-mono text-[14px] text-[var(--text-dim)] mb-5 flex items-center gap-2 select-none">
         <span>// {label}</span>

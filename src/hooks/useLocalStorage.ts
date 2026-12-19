@@ -16,6 +16,7 @@ const DEFAULT_STATE: PersistedState = {
   completedSnippetIds: [],
   idiomExposure: {},
   lastGrooveId: 'concurrency',
+  onboardingCompleted: false,
 };
 
 function readInitialState(): PersistedState {
@@ -32,6 +33,10 @@ function readInitialState(): PersistedState {
         ? theme
         : 'tokyo-night';
 
+    const completedSnippetIds = Array.isArray(parsed.completedSnippetIds)
+      ? parsed.completedSnippetIds
+      : [];
+
     return {
       preferences: {
         soundEnabled: Boolean(parsed.preferences?.soundEnabled),
@@ -42,14 +47,16 @@ function readInitialState(): PersistedState {
         strictMode: Boolean(parsed.preferences?.strictMode),
         theme: validTheme,
       },
-      completedSnippetIds: Array.isArray(parsed.completedSnippetIds)
-        ? parsed.completedSnippetIds
-        : [],
+      completedSnippetIds,
       idiomExposure:
         parsed.idiomExposure && typeof parsed.idiomExposure === 'object'
           ? parsed.idiomExposure
           : {},
       lastGrooveId: parsed.lastGrooveId ?? 'concurrency',
+      onboardingCompleted:
+        parsed.onboardingCompleted !== undefined
+          ? Boolean(parsed.onboardingCompleted)
+          : completedSnippetIds.length > 0,
     };
   } catch {
     return DEFAULT_STATE;
@@ -103,11 +110,16 @@ export function usePersistedState() {
     []
   );
 
+  const setOnboardingCompleted = useCallback((completed: boolean) => {
+    setState((prev) => ({ ...prev, onboardingCompleted: completed }));
+  }, []);
+
   return {
     state,
     updatePreferences,
     setLastGrooveId,
     markSnippetCompleted,
     setIdiomExposure,
+    setOnboardingCompleted,
   };
 }

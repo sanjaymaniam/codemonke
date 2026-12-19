@@ -78,7 +78,7 @@ export function TopBar({
           codemonke
         </span>
 
-        <div className="relative" ref={menuRef}>
+        <div className="relative" ref={menuRef} data-tour="groove-picker">
           <button
             type="button"
             onClick={onToggleGrooveMenu}
@@ -168,7 +168,10 @@ export function TopBar({
 
       {/* Right: Practice/Test mode, Strict & Ghost-Fade toggles */}
       <div className="flex items-center gap-2 shrink-0">
-        <div className="flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-[12px]">
+        <div
+          className="flex items-center rounded-lg border border-[var(--border)] bg-[var(--surface)] p-0.5 font-mono text-[12px]"
+          data-tour="mode-toggle"
+        >
           <button
             type="button"
             onClick={() => onChangeMode('practice')}
@@ -195,31 +198,33 @@ export function TopBar({
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={onToggleStrictMode}
-          className={`px-2.5 py-1.5 rounded-lg border text-[12px] font-mono transition-colors ${
-            strictMode
-              ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent)]'
-              : 'bg-transparent border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text-muted)]'
-          }`}
-          title="Toggle error handling mode (Flow-Soft vs Strict)"
-        >
-          {strictMode ? 'Strict' : 'Soft'}
-        </button>
+        <div className="flex items-center gap-2" data-tour="typing-toggles">
+          <button
+            type="button"
+            onClick={onToggleStrictMode}
+            className={`px-2.5 py-1.5 rounded-lg border text-[12px] font-mono transition-colors ${
+              strictMode
+                ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent)]'
+                : 'bg-transparent border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text-muted)]'
+            }`}
+            title="Toggle error handling mode (Flow-Soft vs Strict)"
+          >
+            {strictMode ? 'Strict' : 'Soft'}
+          </button>
 
-        <button
-          type="button"
-          onClick={onToggleGhostFade}
-          className={`px-2.5 py-1.5 rounded-lg border text-[12px] font-mono transition-colors ${
-            ghostFadeEnabled
-              ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent)]'
-              : 'bg-transparent border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text-muted)]'
-          }`}
-          title="Toggle Ghost-Fade passive muscle memory"
-        >
-          Ghost-Fade:{ghostFadeEnabled ? 'ON' : 'OFF'}
-        </button>
+          <button
+            type="button"
+            onClick={onToggleGhostFade}
+            className={`px-2.5 py-1.5 rounded-lg border text-[12px] font-mono transition-colors ${
+              ghostFadeEnabled
+                ? 'bg-[var(--accent-soft)] border-[var(--accent)]/40 text-[var(--accent)]'
+                : 'bg-transparent border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text-muted)]'
+            }`}
+            title="Toggle Ghost-Fade passive muscle memory"
+          >
+            Ghost-Fade:{ghostFadeEnabled ? 'ON' : 'OFF'}
+          </button>
+        </div>
       </div>
     </header>
   );

@@ -1,4 +1,4 @@
-import { Check, Copy, Eye, EyeOff, ExternalLink, Lightbulb, Palette, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { Check, Copy, Eye, EyeOff, ExternalLink, HelpCircle, Lightbulb, Palette, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useState } from 'react';
 import type { CuriosityNote, ThemeId } from '../types';
 
@@ -29,6 +29,7 @@ interface BottomBarProps {
   onCycleTheme: () => void;
   onRestart: () => void;
   onCopy: () => void;
+  onOpenGuide: () => void;
 }
 
 export function BottomBar({
@@ -52,6 +53,7 @@ export function BottomBar({
   onCycleTheme,
   onRestart,
   onCopy,
+  onOpenGuide,
 }: BottomBarProps) {
   const [copied, setCopied] = useState(false);
 
@@ -147,8 +149,8 @@ export function BottomBar({
           )}
         </div>
 
-        {/* Right: Restart, Sound, Theme */}
-        <div className="flex items-center gap-1.5">
+        {/* Right: Restart, Sound, Theme, Guide */}
+        <div className="flex items-center gap-1.5" data-tour="bottom-tools">
           <button
             type="button"
             onClick={handleCopyClick}
@@ -195,6 +197,16 @@ export function BottomBar({
           >
             <Palette size={13} />
             <span>{THEME_LABELS[theme]}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenGuide}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[12px] text-[var(--text-dim)] hover:text-[var(--text)] hover:bg-[var(--surface)] transition-colors"
+            title="Open onboarding guide"
+          >
+            <HelpCircle size={13} />
+            <span className="hidden sm:inline">Guide</span>
           </button>
         </div>
       </div>
