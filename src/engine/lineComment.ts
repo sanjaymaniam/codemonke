@@ -24,6 +24,26 @@ function createContext(): ParseContext {
   };
 }
 
+function describeGoType(typeStr: string): string {
+  const t = typeStr.trim();
+  // 2D fixed-size array e.g. [2][3]int
+  const arr2d = t.match(/^\[(\d+)\]\[(\d+)\](.+)$/);
+  if (arr2d) return `2D array (${arr2d[1]}×${arr2d[2]} ${arr2d[3]}s)`;
+  // 1D fixed-size array e.g. [5]int
+  const arr1d = t.match(/^\[(\d+)\](.+)$/);
+  if (arr1d) return `fixed-size array of ${arr1d[1]} ${arr1d[2]}s`;
+  // Ellipsis array literal e.g. [...]int
+  const arrEll = t.match(/^\[\.\.\.\](.+)$/);
+  if (arrEll) return `array of ${arrEll[1]}s (length inferred)`;
+  // Slice e.g. []string
+  const slice = t.match(/^\[\](.+)$/);
+  if (slice) return `slice of ${slice[1]}s`;
+  // Map e.g. map[string]int
+  const mapMatch = t.match(/^map\[([^\]]+)\](.+)$/);
+  if (mapMatch) return `map from ${mapMatch[1]} to ${mapMatch[2]}`;
+  return t;
+}
+
 function parseVarDecl(line: string): string {
   // e.g. "var b, c int = 1, 2" | "var a = \"initial\"" | "var e int" | "var fib func(n int) int"
   const rest = line.slice(4).trim();
@@ -49,18 +69,39 @@ function parseVarDecl(line: string): string {
 
   const label = names.join(', ');
   const isPlural = names.length > 1;
-  const typePrefix = typeName ? `${typeName} ` : '';
+  const isCompositeType = /^(?:\[|map\[)/.test(typeName);
+  const typeDesc = typeName ? describeGoType(typeName) : '';
+  const typePrefix = typeDesc ? `${typeDesc} ` : '';
 
   if (rhsPart) {
     if (rhsPart.includes('errors.New(')) return `define sentinel error ${label} (${rhsPart})`;
-    if (rhsPart.includes('make(map[')) return `create map ${label} using ${rhsPart}`;
+    if (rhsPart.includes('make(map[')) return `create empty map ${label} using ${rhsPart}`;
     if (rhsPart.includes('make(chan')) return `create channel ${label} using ${rhsPart}`;
-    if (rhsPart.includes('make([]')) return `create slice ${label} using ${rhsPart}`;
-    if (rhsPart.startsWith('[]')) return `declare slice ${label} as ${rhsPart}`;
+    if (rhsPart.includes('make([]')) return `allocate slice ${label} using ${rhsPart}`;
+    if (rhsPart.startsWith('[]')) {
+      const m = rhsPart.match(/^(\[\][^\{]+)\{([^}]*)\}$/);
+      if (m) {
+        const vals = m[2].trim();
+        return vals && vals.length <= 36
+          ? `declare and initialize a ${describeGoType(m[1])} named ${label} with values ${vals}`
+          : `declare and initialize a ${describeGoType(m[1])} named ${label}`;
+      }
+      const sliceType = rhsPart.match(/^(\[\][^\{]+)/)?.[1] ?? '';
+      return `declare and initialize a ${describeGoType(sliceType)} named ${label}`;
+    }
     return isPlural
       ? `declare ${typePrefix}variables ${label} initialized to ${rhsPart}`
-      : `declare ${typePrefix}variable ${label} set to ${rhsPart}`;
+      : isCompositeType
+        ? `declare a ${typeDesc} named ${label} initialized to ${rhsPart}`
+        : `declare ${typePrefix}variable ${label} set to ${rhsPart}`;
   }
+
+  if (isCompositeType) {
+    if (typeName.startsWith('[]')) return `declare a nil ${typeDesc} named ${label}`;
+    if (typeName.startsWith('map[')) return `declare a nil ${typeDesc} named ${label}`;
+    return `declare a ${typeDesc} named ${label} (zero-valued)`;
+  }
+
   return isPlural
     ? `declare ${typePrefix}variables ${label} (zero-valued)`
     : `declare ${typePrefix}variable ${label} (zero-valued)`;
@@ -78,6 +119,21 @@ function parseShortDecl(line: string): string {
   }
   if (rhs.includes('make([]')) return `allocate slice ${lhs} with ${rhs}`;
   if (rhs.includes('make(map[')) return `create empty map ${lhs} with ${rhs}`;
+  const compositeLiteral = rhs.match(/^(\[\d+\][^\{]+|\[\.\.\.\][^\{]+|\[\][^\{]+|map\[[^\]]+\][^\{]+)\{([^}]*)\}$/);
+  if (compositeLiteral) {
+    const desc = describeGoType(compositeLiteral[1]);
+    const article = /^[aeiou]/i.test(desc) ? 'an' : 'a';
+    const vals = compositeLiteral[2].trim();
+    return vals && vals.length <= 36
+      ? `create and initialize ${article} ${desc} named ${lhs} with values ${vals}`
+      : `create and initialize ${article} ${desc} named ${lhs}`;
+  }
+  const compositeLiteralOpen = rhs.match(/^(\[\d+\][^\{]+|\[\.\.\.\][^\{]+|\[\][^\{]+|map\[[^\]]+\][^\{]+)\{/);
+  if (compositeLiteralOpen) {
+    const desc = describeGoType(compositeLiteralOpen[1]);
+    const article = /^[aeiou]/i.test(desc) ? 'an' : 'a';
+    return `create and initialize ${article} ${desc} named ${lhs}`;
+  }
   if (rhs.includes('json.Marshal')) return `encode value to JSON into ${lhs}`;
   if (rhs.includes('json.Unmarshal')) return `decode JSON bytes into ${lhs}`;
   if (rhs.includes('http.Get')) return `send HTTP GET request and store response in ${lhs}`;
@@ -289,10 +345,21 @@ function describeLineWithContext(rawLine: string, ctx: ParseContext): string {
   }
 
   // Loops
-  if (/^for\s+.*:=\s*range\b/.test(line)) return 'loop over items';
+  const rangeIntMatch = line.match(/^for\s+([A-Za-z_]\w*)\s*:=\s*range\s+(\d+)\s*\{$/);
+  if (rangeIntMatch) {
+    const [, idxVar, limit] = rangeIntMatch;
+    const upper = Math.max(0, Number(limit) - 1);
+    return `loop ${idxVar} from 0 to ${upper} using range over integer ${limit}`;
+  }
+  const rangeVarMatch = line.match(/^for\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)?)\s*:=\s*range\s+(.+?)\s*\{$/);
+  if (rangeVarMatch) {
+    const [, vars, collection] = rangeVarMatch;
+    return `iterate over ${collection} with range, binding ${vars}`;
+  }
+  if (/^for\s+.*:=\s*range\b/.test(line)) return 'iterate over items using range';
   if (/^for\s+range\b/.test(line)) return 'repeat loop';
-  if (/^for\s+.*;.*;/.test(line)) return 'run counted loop';
-  if (line === 'for {') return 'loop forever';
+  if (/^for\s+.*;.*;/.test(line)) return 'run counted for loop';
+  if (line === 'for {') return 'start an infinite loop';
   if (line.startsWith('for ')) return 'loop while condition holds';
 
   // Conditionals
@@ -357,10 +424,37 @@ function describeLineWithContext(rawLine: string, ctx: ParseContext): string {
     return `subtract from ${lhs}`;
   }
   if (/^[A-Za-z_*][\w.[\]",\s]*\s*=\s*/.test(line)) {
-    const lhs = line.split('=')[0].trim();
-    if (lhs.startsWith('*')) return `update value at ${lhs}`;
-    if (lhs.includes(',')) return `assign ${lhs}`;
-    return `update ${lhs}`;
+    const eqIdx = line.indexOf('=');
+    const lhs = line.slice(0, eqIdx).trim();
+    const rhs = line.slice(eqIdx + 1).trim();
+    if (lhs.startsWith('*')) return `dereference and update value at ${lhs} to ${rhs}`;
+    if (lhs.includes(',')) return `assign ${lhs} from ${rhs.length <= 28 ? rhs : 'call result'}`;
+    // Sparse/indexed array literal e.g. b = [...]int{100, 3: 400, 500}
+    const sparseArr = rhs.match(/^(\[\.\.\.\][^\{]+)\{(.*\d+\s*:.*)\}$/);
+    if (sparseArr) {
+      return `assign an indexed ${describeGoType(sparseArr[1])} literal to ${lhs} with values ${sparseArr[2].trim()} (unspecified slots are 0)`;
+    }
+    // Composite array/slice/map literal assignment e.g. b = [...]int{1, 2, 3, 4, 5} or twoD = [2][3]int{
+    const compAssign = rhs.match(/^(\[\d+\]\[\d+\][^\{]+|\[\d+\][^\{]+|\[\.\.\.\][^\{]+|\[\][^\{]+|map\[[^\]]+\][^\{]+)\{([^}]*)\}?$/);
+    if (compAssign) {
+      const desc = describeGoType(compAssign[1]);
+      const article = /^[aeiou]/i.test(desc) ? 'an' : 'a';
+      const vals = compAssign[2]?.trim();
+      return vals && vals.length <= 36
+        ? `assign ${article} ${desc} literal to ${lhs} with values ${vals}`
+        : `assign ${article} ${desc} literal to ${lhs}`;
+    }
+    // 2D index assignment e.g. twoD[i][j] = i + j
+    const idx2d = lhs.match(/^([A-Za-z_]\w*)\[([^\]]+)\]\[([^\]]+)\]$/);
+    if (idx2d) {
+      return `set row ${idx2d[2]}, col ${idx2d[3]} of ${idx2d[1]} to ${rhs}`;
+    }
+    // 1D index assignment e.g. a[4] = 100 or m["k1"] = 7
+    const idx1d = lhs.match(/^([A-Za-z_]\w*)\[([^\]]+)\]$/);
+    if (idx1d) {
+      return `set element at index/key ${idx1d[2]} of ${idx1d[1]} to ${rhs}`;
+    }
+    return `assign ${rhs.length <= 28 ? rhs : 'new value'} to ${lhs}`;
   }
   if (/\+\+$/.test(line)) return `increment ${line.slice(0, -2).trim()}`;
   if (/--$/.test(line)) return `decrement ${line.slice(0, -2).trim()}`;
@@ -375,7 +469,8 @@ function describeLineWithContext(rawLine: string, ctx: ParseContext): string {
 
   // Composite literal items (e.g., `{1, 2, 3},`, `"Rex",`, `true,`)
   if (/^\{[^}]*\},?$/.test(line)) {
-    return 'add literal entry';
+    const cleaned = line.replace(/,$/, '');
+    return `row/entry literal ${cleaned}`;
   }
   if (/^(?:"[^"]*"|'[^']*'|true|false|-?\d+(?:\.\d+)?),$/.test(line)) {
     return 'pass field value';
